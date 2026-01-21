@@ -181,6 +181,17 @@
         #cart-drawer.open {
             transform: translateX(0);
         }
+
+        /* Image modal in works section */
+        #image-modal {
+            backdrop-filter: blur(8px);
+        }
+
+        #image-modal img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+        }
     </style>
 </head>
 
@@ -288,112 +299,117 @@
                     </div>
 
                     <div class="swiper home-services-slider">
-                        <div class="swiper-wrapper">
-                            <!-- Slide 1: Impresión Digital -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-print"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Impresión Digital</h3>
-                                    <p class="text-gray-500 text-sm">Alta calidad para pequeñas y medianas tiradas.
-                                        Documentos, flyers y papelería.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 2: Encuadernación -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-book"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Encuadernación</h3>
-                                    <p class="text-gray-500 text-sm">Acabados profesionales con espirales, wire-o y
-                                        grapado para tus proyectos.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 3: Flyers -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-file-alt"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Flyers</h3>
-                                    <p class="text-gray-500 text-sm">Herramienta publicitaria esencial. Impresión offset
-                                        o digital según cantidad.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 4: Tarjetas de Visita -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-id-card"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Tarjetas de Visita</h3>
-                                    <p class="text-gray-500 text-sm">Presentación impecable con cartulina de 350gr y
-                                        opciones de plastificado.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 5: Pósters/Cartelería -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-image"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Pósters / Cartelería</h3>
-                                    <p class="text-gray-500 text-sm">Máxima visibilidad para tu evento o escaparate.
-                                        Calidad fotográfica.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 6: Vinilado -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-layer-group"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Vinilado</h3>
-                                    <p class="text-gray-500 text-sm">Vinilo de corte e impresión para rotulación de
-                                        vehículos y escaparates.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 7: Gran Formato -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-ruler-combined"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Gran Formato</h3>
-                                    <p class="text-gray-500 text-sm">Lonas, vinilos, planos y roll-ups. Materiales
-                                        rígidos y flexibles.</p>
-                                </div>
-                            </div>
-                            <!-- Slide 8: Camisetas -->
-                            <div class="swiper-slide">
-                                <div
-                                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow h-full">
-                                    <div
-                                        class="w-12 h-12 bg-temper-green/10 rounded-xl flex items-center justify-center text-temper-green mb-4 text-2xl">
-                                        <i class="fas fa-tshirt"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-temper-dark mb-2">Camisetas</h3>
-                                    <p class="text-gray-500 text-sm">Personalización con vinilo de corte o impresión.
-                                        Ideal para eventos y equipos.</p>
+                                            <div class="swiper-wrapper">
+                        <!-- Work 1: Gran Formato -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior</h4>
+                                    <p class="text-sm text-gray-500">Impresión digital gran formato en lona PVC para
+                                        fachada, con ojales y refuerzo</p>
                                 </div>
                             </div>
                         </div>
+                        
+                        <!-- Work 2: Papelería -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/products/papeleria_tarjetas_visita.jpg" alt="Tarjetas de Visita Premium"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/papeleria_tarjetas_visita.jpg', 'Tarjetas de Visita Premium')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Tarjetas de Visita</h4>
+                                    <p class="text-sm text-gray-500">Acabado premium con plastificado mate y
+                                        barniz selectivo UVI</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work 3: Vinilos -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/3.png" alt="Rotulación de Escaparates"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
+                                    </h4>
+                                    <p class="text-sm text-gray-500">Vinilo impreso para imagen de marca y decoración comercial
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work 4: Encuadernación -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/products/encuadernacion_espiral_color.jpg" alt="Encuadernación de Proyectos"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/encuadernacion_espiral_color.jpg', 'Encuadernación de Proyectos')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Tesis y Proyectos</h4>
+                                    <p class="text-sm text-gray-500">Impresión y encuadernación profesional de documentos corporativos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work 5: Rígidos -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/4.png" alt="Rótulo de Fachada"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada</h4>
+                                    <p class="text-sm text-gray-500">Rotulación exterior en panel rígido con tipografía
+                                        corporativa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work 6: Digital / Horeca -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/products/digital_cartas_restaurante.jpg" alt="Cartas de Restaurante"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/digital_cartas_restaurante.jpg', 'Cartas de Restaurante')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Menús para Hostelería</h4>
+                                    <p class="text-sm text-gray-500">Diseño e impresión de cartas resistentes y duraderas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work 7: Vehículos -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/6.png" alt="Vinilado de vehículos"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
+                                    <p class="text-sm text-gray-500">Rotulación de flota con vinilo
+                                        impreso laminado de alta calidad</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work 8: Publicaciones -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/products/publicaciones_libro_basico.jpg" alt="Libros y Revistas"
+                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/publicaciones_libro_basico.jpg', 'Publicaciones y Libros')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Libros y Revistas</h4>
+                                    <p class="text-sm text-gray-500">Edición de libros en pequeña y mediana tirada con acabados profesionales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                         <div class="swiper-button-next"></div>
                         <div class="swiper-button-prev"></div>
                         <div class="swiper-pagination"></div>
@@ -977,7 +993,8 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
-                                    class="w-full h-64 object-cover">
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior
                                     </h4>
@@ -991,7 +1008,8 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/2.png" alt="Cartelería gran formato para eventos"
-                                    class="w-full h-64 object-cover">
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/2.png', 'Cartelería Retroiluminada')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Cartelería Retroiluminada</h4>
                                     <p class="text-sm text-gray-500">Impresión vinilado para escaparate,
@@ -1004,7 +1022,8 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/3.png" alt="Papelería corporativa premium"
-                                    class="w-full h-64 object-cover">
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
                                     </h4>
@@ -1018,7 +1037,8 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/4.png" alt="Flyers promocionales masivos"
-                                    class="w-full h-64 object-cover">
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada para
                                         Negocio</h4>
@@ -1032,7 +1052,8 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/5.png" alt="Vinilado de vehículos comerciales"
-                                    class="w-full h-64 object-cover">
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/5.png', 'Banner Institucional Gran Formato')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Banner Institucional Gran
                                         Formato
@@ -1047,7 +1068,8 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/6.png" alt="Roll-up para eventos feriales"
-                                    class="w-full h-64 object-cover">
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
                                     <p class="text-sm text-gray-500">Rotulación de flota con vinilo
@@ -1225,15 +1247,29 @@
                         </a>
                     </div>
 
-                    <div class="bg-white p-5 rounded-xl border border-gray-100">
-                        <p class="font-bold text-temper-dark mb-2"><i class="fas fa-map-pin text-temper-green mr-2"></i>
-                            Dirección:</p>
-                        <p class="text-gray-600 ml-6">Plaza Mondariz 10, 28029 Madrid (Barrio del Pilar)</p>
-                        <div class="ml-6 mt-3 flex gap-4 text-sm font-bold text-temper-green">
-                            <a href="https://www.google.com/maps/place/Temper+Digital/@40.4780635,-3.7076426,17z"
-                                target="_blank" class="hover:underline">Ver en Google Maps</a>
-                            <a href="https://maps.apple.com/?q=Temper+Digital+Plaza+Mondariz+10+Madrid" target="_blank"
-                                class="hover:underline">Apple Maps</a>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 h-full">
+                            <p class="font-bold text-temper-dark mb-2"><i
+                                    class="fas fa-map-pin text-temper-green mr-2"></i>
+                                Dirección:</p>
+                            <p class="text-gray-600 ml-6 text-sm">Plaza Mondariz 10, 28029 Madrid (Barrio del Pilar)</p>
+                            <div class="ml-6 mt-3 flex flex-col gap-1 text-xs font-bold text-temper-green">
+                                <a href="https://www.google.com/maps/place/Temper+Digital/@40.4780635,-3.7076426,17z"
+                                    target="_blank" class="hover:underline">Ver en Google Maps</a>
+                                <a href="https://maps.apple.com/?q=Temper+Digital+Plaza+Mondariz+10+Madrid"
+                                    target="_blank" class="hover:underline">Apple Maps</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 h-full">
+                            <p class="font-bold text-temper-dark mb-2"><i
+                                    class="fas fa-clock text-temper-green mr-2"></i>
+                                Horario:</p>
+                            <div class="text-gray-600 ml-6 space-y-1 text-sm">
+                                <p><span class="font-semibold">Lunes a Viernes:</span></p>
+                                <p class="ml-4">9:30 - 13:30</p>
+                                <p class="ml-4">16:30 - 19:30</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1394,6 +1430,19 @@
         </div>
     </div>
 
+    <!-- MODAL DE IMAGEN -->
+    <div id="image-modal" class="fixed inset-0 z-[80] hidden bg-black/90 flex items-center justify-center p-4"
+        onclick="closeImageModal()">
+        <button onclick="closeImageModal()"
+            class="absolute top-4 right-4 text-white text-4xl hover:text-temper-green transition-colors z-[90]">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="image-modal-content" src="" alt="Trabajo realizado"
+            class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl">
+        <div id="image-modal-caption"
+            class="absolute bottom-8 left-0 w-full text-center text-white text-xl font-bold drop-shadow-md px-4"></div>
+    </div>
+
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
@@ -1435,8 +1484,8 @@
             iva: "incluido"
         };
 
-        // FEATURED PRODUCTS IDS (exact 7 as specified)
-        const FEATURED_PRODUCT_IDS = [1, 4, 6, 7, 101, 102, 100];
+        // FEATURED PRODUCTS IDS (showing: Doc Color, Tarjetas, Carteles, Vinilos Corte, Camisetas)
+        const FEATURED_PRODUCT_IDS = [1, 6, 7, 102, 100];
 
         // CART MANAGEMENT (Session Storage)
         const CartManager = {
@@ -2085,6 +2134,26 @@
             document.getElementById('product-modal').classList.add('hidden');
             document.body.style.overflow = 'auto';
             currentProduct = null;
+        }
+
+        // IMAGE MODAL FUNCTIONS
+        function openImageModal(src, caption) {
+            const modal = document.getElementById('image-modal');
+            const img = document.getElementById('image-modal-content');
+            const cap = document.getElementById('image-modal-caption');
+
+            img.src = src;
+            cap.textContent = caption || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('fade-in');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('fade-in');
+            document.body.style.overflow = 'auto';
         }
 
         function addToCart() {
