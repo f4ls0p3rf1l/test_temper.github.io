@@ -232,7 +232,7 @@
             </nav>
 
             <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
-                class="md:hidden text-2xl text-temper-dark p-2 hover:text-temper-green transition-colors"
+                class="md:hidden text-2xl text-gray-200 p-2 hover:text-temper-green transition-colors"
                 aria-label="Abrir menú" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
@@ -299,117 +299,132 @@
                     </div>
 
                     <div class="swiper home-services-slider">
-                                            <div class="swiper-wrapper">
-                        <!-- Work 1: Gran Formato -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior</h4>
-                                    <p class="text-sm text-gray-500">Impresión digital gran formato en lona PVC para
-                                        fachada, con ojales y refuerzo</p>
+                        <div class="swiper-wrapper">
+                            <!-- Work 1: Gran Formato -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior
+                                        </h4>
+                                        <p class="text-sm text-gray-500">Impresión digital gran formato en lona PVC para
+                                            fachada, con ojales y refuerzo</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        
-                        <!-- Work 2: Papelería -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/products/papeleria_tarjetas_visita.jpg" alt="Tarjetas de Visita Premium"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/papeleria_tarjetas_visita.jpg', 'Tarjetas de Visita Premium')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Tarjetas de Visita</h4>
-                                    <p class="text-sm text-gray-500">Acabado premium con plastificado mate y
-                                        barniz selectivo UVI</p>
-                                </div>
-                            </div>
-                        </div>
 
-                        <!-- Work 3: Vinilos -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/nuestros_trabajos/3.png" alt="Rotulación de Escaparates"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
-                                    </h4>
-                                    <p class="text-sm text-gray-500">Vinilo impreso para imagen de marca y decoración comercial
-                                    </p>
+                            <!-- Work 2: Papelería -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/papeleria_tarjetas_visita.jpg"
+                                        alt="Tarjetas de Visita Premium" class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/papeleria_tarjetas_visita.jpg', 'Tarjetas de Visita Premium')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Tarjetas de Visita</h4>
+                                        <p class="text-sm text-gray-500">Acabado premium con plastificado mate y
+                                            barniz selectivo UVI</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Work 4: Encuadernación -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/products/encuadernacion_espiral_color.jpg" alt="Encuadernación de Proyectos"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/encuadernacion_espiral_color.jpg', 'Encuadernación de Proyectos')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Tesis y Proyectos</h4>
-                                    <p class="text-sm text-gray-500">Impresión y encuadernación profesional de documentos corporativos</p>
+                            <!-- Work 3: Vinilos -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/3.png" alt="Rotulación de Escaparates"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
+                                        </h4>
+                                        <p class="text-sm text-gray-500">Vinilo impreso para imagen de marca y
+                                            decoración comercial
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Work 5: Rígidos -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/nuestros_trabajos/4.png" alt="Rótulo de Fachada"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada</h4>
-                                    <p class="text-sm text-gray-500">Rotulación exterior en panel rígido con tipografía
-                                        corporativa</p>
+                            <!-- Work 4: Encuadernación -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/encuadernacion_espiral_color.jpg"
+                                        alt="Encuadernación de Proyectos"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/encuadernacion_espiral_color.jpg', 'Encuadernación de Proyectos')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Tesis y Proyectos</h4>
+                                        <p class="text-sm text-gray-500">Impresión y encuadernación profesional de
+                                            documentos corporativos</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Work 6: Digital / Horeca -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/products/digital_cartas_restaurante.jpg" alt="Cartas de Restaurante"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/digital_cartas_restaurante.jpg', 'Cartas de Restaurante')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Menús para Hostelería</h4>
-                                    <p class="text-sm text-gray-500">Diseño e impresión de cartas resistentes y duraderas</p>
+                            <!-- Work 5: Rígidos -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/4.png" alt="Rótulo de Fachada"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada</h4>
+                                        <p class="text-sm text-gray-500">Rotulación exterior en panel rígido con
+                                            tipografía
+                                            corporativa</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Work 7: Vehículos -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/nuestros_trabajos/6.png" alt="Vinilado de vehículos"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
-                                    <p class="text-sm text-gray-500">Rotulación de flota con vinilo
-                                        impreso laminado de alta calidad</p>
+                            <!-- Work 6: Digital / Horeca -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/digital_cartas_restaurante.jpg"
+                                        alt="Cartas de Restaurante" class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/digital_cartas_restaurante.jpg', 'Cartas de Restaurante')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Menús para Hostelería</h4>
+                                        <p class="text-sm text-gray-500">Diseño e impresión de cartas resistentes y
+                                            duraderas</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Work 8: Publicaciones -->
-                        <div class="swiper-slide">
-                            <div
-                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                                <img src="assets/products/publicaciones_libro_basico.jpg" alt="Libros y Revistas"
-                                    class="w-full h-64 object-cover cursor-pointer" onclick="openImageModal('assets/products/publicaciones_libro_basico.jpg', 'Publicaciones y Libros')">
-                                <div class="p-6">
-                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Libros y Revistas</h4>
-                                    <p class="text-sm text-gray-500">Edición de libros en pequeña y mediana tirada con acabados profesionales</p>
+                            <!-- Work 7: Vehículos -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/6.png" alt="Vinilado de vehículos"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
+                                        <p class="text-sm text-gray-500">Rotulación de flota con vinilo
+                                            impreso laminado de alta calidad</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 8: Publicaciones -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/publicaciones_libro_basico.jpg" alt="Libros y Revistas"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/publicaciones_libro_basico.jpg', 'Publicaciones y Libros')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Libros y Revistas</h4>
+                                        <p class="text-sm text-gray-500">Edición de libros en pequeña y mediana tirada
+                                            con acabados profesionales</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
                         <div class="swiper-button-next"></div>
                         <div class="swiper-button-prev"></div>
                         <div class="swiper-pagination"></div>
@@ -683,10 +698,13 @@
                                 data-filter="all">Todos</button>
                             <button
                                 class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-3 md:px-5 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="imprenta">Imprenta</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-3 md:px-5 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap"
                                 data-filter="digital">Digital</button>
                             <button
                                 class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
-                                data-filter="carteles_planos">Carteles y Planos</button>
+                                data-filter="carteles_planos">Carteles</button>
                             <button
                                 class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
                                 data-filter="papeleria">Papelería</button>
@@ -710,10 +728,10 @@
                                 data-filter="lonas">Lonas</button>
                             <button
                                 class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
-                                data-filter="flexibles">Flexibles</button>
+                                data-filter="rigidos">Rígidos</button>
                             <button
                                 class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
-                                data-filter="rigidos">Rígidos</button>
+                                data-filter="rotulacion">Rotulación</button>
                         </div>
                         <div class="relative w-full md:w-72">
                             <input type="text" id="search-input" placeholder="Buscar producto..."
@@ -732,6 +750,7 @@
                 </div>
             </div>
         </section>
+
 
         <!-- SECCIÓN PRECIOS -->
         <section id="prices-section" class="section-view hidden bg-gradient-to-b from-white to-gray-50 min-h-screen">
@@ -964,7 +983,7 @@
                             class="inline-flex items-center gap-2 bg-temper-green hover:bg-temper-greenDark text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
                             <i class="fas fa-phone"></i> Llamar
                         </a>
-                        <a href="https://wa.me/34XXXXXXXXX"
+                        <a href="https://wa.me/34642388539"
                             class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
                             <i class="fab fa-whatsapp"></i> WhatsApp
                         </a>
@@ -976,6 +995,7 @@
                 </div>
             </div>
         </section>
+
         <!-- SECCIÓN NUESTROS TRABAJOS (GALERÍA CAROUSEL) -->
         <section id="works-section" class="section-view hidden bg-gray-50 min-h-screen">
             <div class="bg-white border-b border-gray-200 py-12 mb-8">
@@ -1234,7 +1254,7 @@
                                 <p class="text-xs font-bold text-temper-dark truncate">info@temperdigital.com</p>
                             </div>
                         </a>
-                        <a href="https://wa.me/34XXXXXXXXX"
+                        <a href="https://wa.me/34642388539"
                             class="flex items-center gap-3 bg-[#25D366] p-3 rounded-xl shadow-sm border border-[#25D366] hover:bg-[#20bd5a] transition-colors group">
                             <div
                                 class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors flex-shrink-0">
@@ -1309,7 +1329,7 @@
             <i class="far fa-envelope text-lg mb-1 text-gray-700"></i>
             <span class="text-[10px] font-medium">Email</span>
         </a>
-        <a href="https://wa.me/34XXXXXXXXX"
+        <a href="https://wa.me/34642388539"
             class="flex-1 py-3 flex flex-col items-center justify-center bg-[#25D366] text-white active:bg-[#20bd5a] border-l border-gray-100">
             <i class="fab fa-whatsapp text-lg mb-1"></i>
             <span class="text-[10px] font-bold">WhatsApp</span>
@@ -1371,9 +1391,6 @@
             class="bg-white rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden transform transition-all scale-100 flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]">
             <div class="w-full md:w-1/2 bg-gray-100 relative h-64 md:h-auto">
                 <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
-                <div id="modal-price-badge"
-                    class="absolute top-4 right-4 bg-temper-green text-white text-sm font-bold px-3 py-2 rounded-lg shadow-lg">
-                </div>
                 <button onclick="closeModal()"
                     class="absolute top-4 left-4 bg-white/20 backdrop-blur-md hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center md:hidden">
                     <i class="fas fa-times"></i>
@@ -1455,6 +1472,8 @@
             whatsappEnabled: true
         };
 
+        // PRICE_LIST comentado - Los precios se han eliminado de la web
+        /*
         const PRICE_LIST = {
             impresion_digital_bn: {
                 copias_manuales_y_archivos: { rango: "1-15", A4: 0.15, A3: 0.30 },
@@ -1483,9 +1502,153 @@
             camisetas: { vinilo_una_cara: 15, vinilo_dos_caras: 25, unidad: "€" },
             iva: "incluido"
         };
+        */
 
-        // FEATURED PRODUCTS IDS (showing: Doc Color, Tarjetas, Carteles, Vinilos Corte, Camisetas)
-        const FEATURED_PRODUCT_IDS = [1, 6, 7, 102, 100];
+        // FEATURED PRODUCTS IDS
+        const FEATURED_PRODUCT_IDS = [1, 6, 7, 30, 60, 70, 101, 102];
+
+        // ===================================================
+        // SISTEMA DE NOTIFICACIONES TOAST
+        // ===================================================
+        const ToastManager = {
+            show(message, type = 'info', duration = 4000) {
+                const container = this.getContainer();
+
+                const icons = {
+                    success: 'fa-check-circle',
+                    error: 'fa-exclamation-circle',
+                    info: 'fa-info-circle',
+                    warning: 'fa-exclamation-triangle'
+                };
+
+                const colors = {
+                    success: 'bg-green-500',
+                    error: 'bg-red-500',
+                    info: 'bg-blue-500',
+                    warning: 'bg-yellow-500'
+                };
+
+                const toast = document.createElement('div');
+                toast.className = `flex items-center gap-3 ${colors[type]} text-white px-4 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full opacity-0 max-w-md`;
+                toast.setAttribute('role', 'alert');
+                toast.setAttribute('aria-live', 'polite');
+                toast.innerHTML = `
+                    <i class="fas ${icons[type]} text-xl"></i>
+                    <span class="flex-grow text-sm font-medium">${message}</span>
+                    <button onclick="this.parentElement.remove()" class="hover:bg-white/20 rounded p-1 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+
+                container.appendChild(toast);
+
+                // Animate in
+                setTimeout(() => {
+                    toast.classList.remove('translate-x-full', 'opacity-0');
+                }, 10);
+
+                // Auto-dismiss
+                if (duration > 0) {
+                    setTimeout(() => {
+                        this.dismiss(toast);
+                    }, duration);
+                }
+
+                return toast;
+            },
+
+            dismiss(toast) {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            },
+
+            getContainer() {
+                let container = document.getElementById('toast-container');
+                if (!container) {
+                    container = document.createElement('div');
+                    container.id = 'toast-container';
+                    container.className = 'fixed top-20 right-4 z-[9999] flex flex-col gap-2';
+                    document.body.appendChild(container);
+                }
+                return container;
+            },
+
+            success(message, duration) {
+                return this.show(message, 'success', duration);
+            },
+
+            error(message, duration) {
+                return this.show(message, 'error', duration);
+            },
+
+            info(message, duration) {
+                return this.show(message, 'info', duration);
+            },
+
+            warning(message, duration) {
+                return this.show(message, 'warning', duration);
+            },
+
+            confirm(message, onConfirm, onCancel) {
+                // Create modal backdrop
+                const backdrop = document.createElement('div');
+                backdrop.className = 'fixed inset-0 bg-black/50 z-[10000] flex items-center justify-center fade-in';
+                backdrop.setAttribute('role', 'dialog');
+                backdrop.setAttribute('aria-modal', 'true');
+
+                const modal = document.createElement('div');
+                modal.className = 'bg-white rounded-lg shadow-2xl p-6 max-w-sm mx-4 transform scale-95 transition-transform duration-200';
+                modal.innerHTML = `
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-question-circle text-3xl text-blue-500"></i>
+                        <h3 class="text-lg font-bold text-temper-dark">Confirmación</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">${message}</p>
+                    <div class="flex gap-3 justify-end">
+                        <button class="cancel-btn px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-medium transition-colors">
+                            Cancelar
+                        </button>
+                        <button class="confirm-btn px-4 py-2 bg-temper-green hover:bg-temper-greenDark text-white rounded-lg font-medium transition-colors">
+                            Confirmar
+                        </button>
+                    </div>
+                `;
+
+                backdrop.appendChild(modal);
+                document.body.appendChild(backdrop);
+                document.body.style.overflow = 'hidden';
+
+                // Animate in
+                setTimeout(() => modal.classList.remove('scale-95'), 10);
+
+                const close = () => {
+                    modal.classList.add('scale-95');
+                    backdrop.classList.add('opacity-0');
+                    setTimeout(() => {
+                        backdrop.remove();
+                        document.body.style.overflow = 'auto';
+                    }, 200);
+                };
+
+                modal.querySelector('.confirm-btn').addEventListener('click', () => {
+                    close();
+                    if (onConfirm) onConfirm();
+                });
+
+                modal.querySelector('.cancel-btn').addEventListener('click', () => {
+                    close();
+                    if (onCancel) onCancel();
+                });
+
+                backdrop.addEventListener('click', (e) => {
+                    if (e.target === backdrop) {
+                        close();
+                        if (onCancel) onCancel();
+                    }
+                });
+            }
+        };
+
 
         // CART MANAGEMENT (Session Storage)
         const CartManager = {
@@ -1548,41 +1711,33 @@
 
             renderCartItems() {
                 const cart = this.getCart();
-                const container = document.getElementById('cart-items');
-                const listContainer = document.getElementById('cart-items-list');
-                const emptyState = document.getElementById('cart-empty');
-                const footer = document.getElementById('cart-footer');
+                const container = document.getElementById('cart-items-list');
 
                 if (cart.length === 0) {
-                    emptyState.classList.remove('hidden');
-                    listContainer.innerHTML = '';
-                    footer.classList.add('hidden');
+                    container.innerHTML = '';
+                    document.getElementById('cart-empty').classList.remove('hidden');
+                    document.getElementById('cart-footer')?.classList.add('hidden');
                     return;
                 }
 
-                emptyState.classList.add('hidden');
-                footer.classList.remove('hidden');
+                document.getElementById('cart-empty').classList.add('hidden');
+                document.getElementById('cart-footer')?.classList.remove('hidden');
 
-                listContainer.innerHTML = cart.map((item, idx) => `
-                    <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                        <div class="flex gap-3">
-                            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
-                            <div class="flex-1 min-w-0">
-                                <h4 class="font-bold text-sm text-temper-dark truncate">${item.name}</h4>
-                                <p class="text-xs text-gray-500 mt-1">${getCategoryName(item.category)}</p>
-                                <p class="text-xs font-bold text-temper-green mt-1">${item.price}</p>
-                                ${Object.keys(item.options).length > 0 ? `
-                                    <div class="text-xs text-gray-600 mt-2 space-y-1">
-                                        ${Object.entries(item.options).map(([key, val]) => `
-                                            <div><span class="font-medium">${key}:</span> ${val}</div>
-                                        `).join('')}
-                                    </div>
-                                ` : ''}
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3 border-b border-gray-100 pb-3">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-temper-dark line-clamp-1">${item.name}</h4>
+                            <div class="text-xs text-gray-500 mt-1 space-y-0.5">
+                                ${Object.entries(item.options).map(([key, val]) =>
+                    `<div><span class="font-semibold">${key}:</span> ${val}</div>`
+                ).join('')}
                             </div>
-                            <button onclick="CartManager.removeItem(${idx})" class="text-red-500 hover:text-red-700 transition-colors">
-                                <i class="fas fa-trash text-sm"></i>
-                            </button>
                         </div>
+                        <button onclick="CartManager.removeItem(${idx})" 
+                            class="text-red-500 hover:text-red-700 h-fit">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
                     </div>
                 `).join('');
             },
@@ -1607,7 +1762,8 @@
                         });
                     }
 
-                    message += `   Precio mostrado: ${item.price}\n\n`;
+                    // Precio mostrado eliminado
+                    message += `\n`;
                 });
 
                 message += `═══════════════════════\n\n`;
@@ -1620,365 +1776,376 @@
         // PRODUCTS DATA - Catálogo completo organizado por categorías
         const products = [
             // =================================
-            // CATEGORÍA: DIGITAL (10 productos)
+            // CATEGORÍA: DIGITAL
             // =================================
             {
-                id: 1, name: "Copias Digital", cat: "digital", img: "assets/products/digital_copias.jpg", price: "Desde 0,15€",
-                desc: "Impresión digital de alta velocidad para documentos. Ideal para apuntes, informes y archivos cotidianos.",
-                options: [{ name: "Tipo", values: ["Color", "Blanco y Negro"] }, { name: "Tamaño", values: ["A4", "A3"] }, { name: "Caras", values: ["1 cara", "2 caras"] }],
+                id: 1,
+                name: "Copias Digitales",
+                cat: "digital",
+                img: "assets/products/digital_copias.jpg",
+                desc: "Impresión digital de alta velocidad. Ideal para documentos, apuntes e informes.",
+                options: [
+                    { name: "Tipo", values: ["Color", "Blanco y Negro"] },
+                    { name: "Tamaño", values: ["A4", "A3"] }
+                ],
                 infoPage: "productos/digital/copias-digital.html"
             },
+            // ID 2 y 3 eliminados (consolidados en ID 1)
+            // ID 4 eliminado (consolidado en ID 6)
+            // ID 5 eliminado (consolidado en ID 7)
             {
-                id: 2, name: "Doc Blanco y Negro", cat: "digital", img: "assets/products/digital_doc_bn.jpg", price: "Desde 0,08€",
-                desc: "Documentos en blanco y negro con impresión automática. Precio reducido para grandes volúmenes.",
-                options: [{ name: "Tamaño", values: ["A4", "A3"] }, { name: "Páginas", values: ["1-15", "16-50", "51-500", "501+"] }],
-                infoPage: "productos/digital/doc-blanco-negro.html"
-            },
-            {
-                id: 3, name: "Doc Color", cat: "digital", img: "assets/products/digital_doc_color.jpg", price: "Desde 0,50€",
-                desc: "Documentos a color con calidad fotográfica. Ideal para presentaciones profesionales.",
-                options: [{ name: "Tamaño", values: ["A4", "A3"] }, { name: "Calidad", values: ["Estándar", "Alta calidad"] }],
-                infoPage: "productos/digital/doc-color.html"
-            },
-            {
-                id: 4, name: "Folletos Blanco y Negro", cat: "digital", img: "assets/products/digital_folletos_bn.jpg", price: "Desde 0,10€",
-                desc: "Folletos informativos en blanco y negro. Económicos y eficaces para distribución masiva.",
-                options: [{ name: "Tamaño", values: ["A5", "A4", "DL"] }, { name: "Papel", values: ["80g", "100g", "120g"] }],
-                infoPage: "productos/digital/folletos-bn.html"
-            },
-            {
-                id: 5, name: "Flyers Blanco y Negro", cat: "digital", img: "assets/products/digital_flyers_bn.jpg", price: "Desde 0,12€",
-                desc: "Publicidad económica en formato pequeño. Perfectos para eventos y promociones.",
-                options: [{ name: "Formato", values: ["A6", "A5", "DL"] }, { name: "Cantidad", values: ["100", "250", "500", "1000+"] }],
-                infoPage: "productos/digital/flyers-bn.html"
-            },
-            {
-                id: 6, name: "Folletos Color", cat: "digital", img: "assets/products/digital_folletos_color.jpg", price: "Desde 0,30€",
-                desc: "Folletos a todo color para máximo impacto visual. Ideal para catálogos y presentaciones.",
-                options: [{ name: "Tamaño", values: ["A5", "A4", "DL"] }, { name: "Papel", values: ["135g Brillo", "135g Mate", "170g Couché"] }],
+                id: 6,
+                name: "Dípticos y Trípticos",
+                cat: "digital",
+                img: "assets/products/digital_folletos_color.jpg",
+                desc: "Dípticos y trípticos profesionales. Ideal para catálogos y presentaciones.",
+                options: [
+                    { name: "Tipo", values: ["Color", "Blanco y Negro"] },
+                    { name: "Tamaño", values: ["A5", "A4"] },
+                    { name: "Papel", values: ["135g Brillo", "135g Mate", "170g Couché"] }
+                ],
                 infoPage: "productos/digital/folletos-color.html"
             },
             {
-                id: 7, name: "Flyers Color", cat: "digital", img: "assets/products/digital_flyers_color.jpg", price: "Desde 0,25€",
-                desc: "Flyers promocionales a todo color. La herramienta publicitaria por excelencia.",
-                options: [{ name: "Tamaño", values: ["A6", "A5", "A4", "DL"] }, { name: "Papel", values: ["135g Brillo", "135g Mate", "170g Couché"] }, { name: "Caras", values: ["1 cara", "2 caras"] }],
+                id: 7,
+                name: "Flyers",
+                cat: "digital",
+                img: "assets/products/digital_flyers_color.jpg",
+                desc: "Flyers promocionales. La herramienta publicitaria por excelencia.",
+                options: [
+                    { name: "Tipo", values: ["Color", "Blanco y Negro"] },
+                    { name: "Tamaño", values: ["A4", "A5", "A6"] },
+                    { name: "Papel", values: ["135g Brillo", "135g Mate", "170g Couché"] },
+                    { name: "Caras", values: ["1 cara", "2 caras"] }
+                ],
                 infoPage: "productos/digital/flyers-color.html"
             },
             {
-                id: 8, name: "Tarjetones", cat: "digital", img: "assets/products/digital_tarjetones.jpg", price: "A consultar",
+                id: 8,
+                name: "Tarjetones",
+                cat: "digital",
+                img: "assets/products/digital_tarjetones.jpg",
                 desc: "Tarjetones en cartulina rígida. Soporte ideal para publicidad con presencia.",
-                options: [{ name: "Papel", values: ["250g", "300g", "350g"] }, { name: "Plastificado", values: ["No", "Mate", "Brillo"] }],
+                options: [
+                    { name: "Grosor", values: ["180", "250", "330"] }
+                ],
                 infoPage: "productos/digital/tarjetones.html"
             },
             {
-                id: 9, name: "Cartas Restaurante", cat: "digital", img: "assets/products/digital_cartas_restaurante.jpg", price: "A consultar",
+                id: 9,
+                name: "Cartas Restaurante",
+                cat: "digital",
+                img: "assets/products/digital_cartas_restaurante.jpg",
                 desc: "Cartas plastificadas para restaurantes. Resistentes al uso intensivo.",
-                options: [{ name: "Tamaño", values: ["A4", "A3", "A5"] }, { name: "Papel", values: ["170g", "250g"] }, { name: "Plastificado", values: ["Mate", "Brillo"] }],
+                options: [
+                    { name: "Tamaño", values: ["A4", "A3", "A5"] },
+                    { name: "Grosor", values: ["180", "250"] },
+                    { name: "Plastificado", values: ["Brillo"] }
+                ],
                 infoPage: "productos/digital/cartas-restaurante.html"
             },
-            {
-                id: 10, name: "Imanes Impresos", cat: "digital", img: "assets/products/digital_imanes.jpg", price: "A consultar",
-                desc: "Imanes personalizados con impresión digital. Alta adherencia para superficies metálicas.",
-                options: [{ name: "Forma", values: ["Rectangular", "Cuadrado", "Circular"] }, { name: "Tamaño", values: ["5x7cm", "7x10cm", "10x15cm"] }],
-                infoPage: "productos/digital/imanes-impresos.html"
-            },
+            // ID 10 (Imanes Impresos) eliminado
 
             // ================================================
-            // CATEGORÍA: CARTELES Y PLANOS (2 productos)
+            // CATEGORÍA: CARTELES Y PLANOS
             // ================================================
             {
-                id: 20, name: "Carteles", cat: "carteles_planos", img: "assets/products/carteles_planos_carteles.jpg", price: "35€/m²",
-                desc: "Máxima visibilidad para eventos y escaparates. Calidad fotográfica en diversos soportes.",
-                options: [{ name: "Tamaño", values: ["A3", "A2", "A1", "A0", "50x70cm", "70x100cm"] }, { name: "Soporte", values: ["Papel fotográfico", "Foam 5mm", "PVC 3mm"] }],
+                id: 20,
+                name: "Carteles",
+                cat: "carteles_planos",
+                img: "assets/products/carteles_planos_carteles.jpg",
+                desc: "Máxima visibilidad para eventos y escaparates. Calidad fotográfica endiversos soportes.",
+                options: [
+                    { name: "Tamaño", values: ["A3", "A2", "A1", "A0", "50x70cm", "70x100cm"] },
+                    {
+                        name: "Soporte", values: [
+                            "Papel mupi",
+                            "150gr",
+                            "Papel fotográfico 200gr",
+                            "Tela poliéster 120gr",
+                            "Lona 450gr",
+                            "Foam 10mm",
+                            "Forex 3mm",
+                            "Forex 5mm"
+                        ]
+                    }
+                ],
                 infoPage: "productos/carteles-planos/carteles.html"
             },
-            {
-                id: 21, name: "Planos", cat: "carteles_planos", img: "assets/products/carteles_planos_planos.jpg", price: "Desde 2€",
-                desc: "Impresión técnica para arquitectos e ingenieros. Doblado a A4 incluido.",
-                options: [{ name: "Formato", values: ["A1", "A0"] }, { name: "Tipo", values: ["Líneas B/N", "Líneas Color"] }, { name: "Papel", values: ["Bond 80g", "Vegetal"] }],
-                infoPage: "productos/carteles-planos/planos.html"
-            },
+            // ID 21 (Planos) eliminado
 
             // =========================================
-            // CATEGORÍA: PAPELERÍA (6 productos)
+            // CATEGORÍA: PAPELERÍA
             // =========================================
             {
-                id: 30, name: "Tarjetas de Visita", cat: "papeleria", img: "assets/products/papeleria_tarjetas_visita.jpg", price: "A consultar",
-                desc: "Presentación impecable. Cartulina gráfica de 350gr con opciones de plastificado.",
-                options: [{ name: "Cantidad", values: ["100", "250", "500", "1000"] }, { name: "Acabado", values: ["Sin plastificar", "Plastificado Mate", "Plastificado Brillo"] }],
+                id: 30,
+                name: "Tarjetas de Visita",
+                cat: "papeleria",
+                img: "assets/products/papeleria_tarjetas_visita.jpg",
+                desc: "Presentación impecable. Cartulina gráfica de alta calidad.",
+                options: [
+                    { name: "Cantidad", values: ["100", "200", "500", "1000"] },
+                    { name: "Acabado", values: ["Estucado mate 330", "Consultar para otro acabado"] }
+                ],
                 infoPage: "productos/papeleria/tarjetas-visita.html"
             },
             {
-                id: 31, name: "Calendarios Bolsillo", cat: "papeleria", img: "assets/products/papeleria_calendarios_bolsillo.jpg", price: "A consultar",
-                desc: "Calendarios de bolsillo personalizados. Formato conveniente y funcional.",
-                options: [{ name: "Cantidad", values: ["100", "250", "500", "1000"] }, { name: "Acabado", values: ["Plastificado"] }],
-                infoPage: "productos/papeleria/calendarios-bolsillo.html"
-            },
-            {
-                id: 32, name: "Blocs Engomados", cat: "papeleria", img: "assets/products/papeleria_blocs.jpg", price: "A consultar",
-                desc: "Blocs de notas personalizados con cabezal engomado. Ideal para empresas.",
-                options: [{ name: "Tamaño", values: ["A5", "A6", "DL"] }, { name: "Hojas", values: ["25", "50", "100"] }],
+                id: 31,
+                name: "Talonarios Engomados",
+                cat: "papeleria",
+                img: "assets/products/papeleria_blocs.jpg",
+                desc: "Talonarios personalizados con cabezal engomado. Ideal para empresas.",
+                consultar: true,
                 infoPage: "productos/papeleria/blocs-engomados.html"
             },
             {
-                id: 33, name: "Cuadernos", cat: "papeleria", img: "assets/products/papeleria_cuadernos.jpg", price: "A consultar",
-                desc: "Cuadernos personalizados con portada a color. Varios formatos y acabados.",
-                options: [{ name: "Tamaño", values: ["A4", "A5"] }, { name: "Páginas", values: ["50", "80", "100"] }],
-                infoPage: "productos/papeleria/cuadernos.html"
+                id: 72,
+                name: "Calendarios",
+                cat: "papeleria",
+                img: "assets/products/decoracion_calendarios_pared.jpg",
+                desc: "Calendarios personalizados de pared, sobremesa y bolsillo.",
+                consultar: true,
+                infoPage: "productos/papeleria/calendarios.html"
             },
+            // ID 33 (Cuadernos) eliminado
             {
-                id: 34, name: "Carpetas", cat: "papeleria", img: "assets/products/papeleria_carpetas.jpg", price: "A consultar",
+                id: 34,
+                name: "Carpetas",
+                cat: "papeleria",
+                img: "assets/products/papeleria_carpetas.jpg",
                 desc: "Carpetas corporativas personalizadas. Portada resistente con solapa.",
-                options: [{ name: "Tipo", values: ["Solapa", "Bolsillo", "Anillas"] }, { name: "Material", values: ["Cartón", "Polipropileno"] }],
+                consultar: true,
                 infoPage: "productos/papeleria/carpetas.html"
             },
             {
-                id: 35, name: "Sobres", cat: "papeleria", img: "assets/products/papeleria_sobres.jpg", price: "A consultar",
+                id: 35,
+                name: "Sobres",
+                cat: "papeleria",
+                img: "assets/products/papeleria_sobres.jpg",
                 desc: "Sobres personalizados para correspondencia corporativa.",
-                options: [{ name: "Tamaño", values: ["DL", "C5", "C4"] }, { name: "Color", values: ["Blanco", "Kraft"] }],
+                consultar: true,
                 infoPage: "productos/papeleria/sobres.html"
             },
 
             // =======================================================
-            // CATEGORÍA: PEQUEÑA ENCUADERNACIÓN (6 productos)
+            // CATEGORÍA: PEQUEÑA ENCUADERNACIÓN
             // =======================================================
             {
-                id: 40, name: "Espiral/Wire Documento Color", cat: "encuadernacion", img: "assets/products/encuadernacion_espiral_color.jpg", price: "Desde 2,50€",
-                desc: "Encuadernación con espiral para documentos a color. Tapas transparentes incluidas.",
-                options: [{ name: "Formato", values: ["A4", "A3"] }, { name: "Páginas", values: ["Hasta 150", "151-400"] }, { name: "Tipo", values: ["Plástico", "Metálico"] }],
+                id: 40,
+                name: "Encuadernación en Espiral",
+                cat: "encuadernacion",
+                img: "assets/products/encuadernacion_espiral_color.jpg",
+                desc: "Encuadernación profesional con espiral. Tapas transparentes incluidas.",
+                options: [
+                    { name: "Formato", values: ["A4", "A3"] }
+                ],
                 infoPage: "productos/encuadernacion/espiral-color.html"
             },
+            // ID 41 (Espiral/Wire B/N) eliminado (consolidado en ID 40)
+            // ID 42 (Térmica) eliminado
+            // ID 43 (Carpeta Tornillos Color) eliminado
+            // ID 44 (Carpeta Tornillos B/N) eliminado
             {
-                id: 41, name: "Espiral/Wire Documento B/N", cat: "encuadernacion", img: "assets/products/encuadernacion_espiral_bn.jpg", price: "Desde 2,00€",
-                desc: "Encuadernación profesional para documentos en blanco y negro.",
-                options: [{ name: "Formato", values: ["A4", "A3"] }, { name: "Páginas", values: ["Hasta 150", "151-400"] }],
-                infoPage: "productos/encuadernacion/espiral-bn.html"
-            },
-            {
-                id: 42, name: "Térmica", cat: "encuadernacion", img: "assets/products/encuadernacion_termica.jpg", price: "A consultar",
-                desc: "Encuadernación térmica con lomo cuadrado. Acabado profesional tipo libro.",
-                options: [{ name: "Grosor", values: ["1-3mm", "3-6mm", "6-12mm"] }, { name: "Color lomo", values: ["Negro", "Blanco", "Transparente"] }],
-                infoPage: "productos/encuadernacion/termica.html"
-            },
-            {
-                id: 43, name: "Carpeta Tornillos Color", cat: "encuadernacion", img: "assets/products/encuadernacion_tornillos_color.jpg", price: "A consultar",
-                desc: "Carpetas con tornillos para documentos a color. Reutilizables y resistentes.",
-                options: [{ name: "Formato", values: ["A4", "A3"] }, { name: "Material", values: ["Cartón", "Polipropileno"] }],
-                infoPage: "productos/encuadernacion/tornillos-color.html"
-            },
-            {
-                id: 44, name: "Carpeta Tornillos B/N", cat: "encuadernacion", img: "assets/products/encuadernacion_tornillos_bn.jpg", price: "A consultar",
-                desc: "Carpetas con tornillos para documentos en blanco y negro.",
-                options: [{ name: "Formato", values: ["A4", "A3"] }],
-                infoPage: "productos/encuadernacion/tornillos-bn.html"
-            },
-            {
-                id: 45, name: "Channel", cat: "encuadernacion", img: "assets/products/encuadernacion_channel.jpg", price: "A consultar",
+                id: 45,
+                name: "Channel",
+                cat: "encuadernacion",
+                img: "assets/products/encuadernacion_channel.jpg",
                 desc: "Encuadernación tipo channel con lomo transparente. Elegante y profesional.",
-                options: [{ name: "Grosor", values: ["3mm", "6mm", "9mm", "12mm"] }],
+                consultar: true,
                 infoPage: "productos/encuadernacion/channel.html"
             },
 
             // =========================================
-            // CATEGORÍA: PUBLICACIONES (3 productos)
+            // CATEGORÍA: PUBLICACIONES
             // =========================================
             {
-                id: 50, name: "Cuadernillos Caballete", cat: "publicaciones", img: "assets/products/publicaciones_cuadernillos.jpg", price: "A consultar",
-                desc: "Cuadernillos grapados con encuadernación a caballete. Para revistas y catálogos.",
-                options: [{ name: "Páginas", values: ["8", "12", "16", "20", "24"] }, { name: "Papel", values: ["80g", "100g", "135g couché"] }],
+                id: 50,
+                name: "Revistas Caballete",
+                cat: "publicaciones",
+                img: "assets/products/publicaciones_cuadernillos.jpg",
+                desc: "Revistas grapadas con encuadernación a caballete. Para revistas ycatálogos.",
+                consultar: true,
                 infoPage: "productos/publicaciones/cuadernillos.html"
             },
             {
-                id: 51, name: "Libros Rústica Formatos", cat: "publicaciones", img: "assets/products/publicaciones_libros_rustica.jpg", price: "A consultar",
-                desc: "Libros con encuadernación en rústica. Varios formatos disponibles.",
-                options: [{ name: "Formato", values: ["A5", "A4", "15x21cm"] }, { name: "Páginas", values: ["50-100", "100-200", "200+"] }],
+                id: 51,
+                name: "Tesis y Libro",
+                cat: "publicaciones",
+                img: "assets/products/publicaciones_libros_rustica.jpg",
+                desc: "Encuadernación profesional para tesis y libros. Varios formatos disponibles.",
+                consultar: true,
                 infoPage: "productos/publicaciones/libros-rustica.html"
             },
-            {
-                id: 52, name: "Libro Básico Rústica", cat: "publicaciones", img: "assets/products/publicaciones_libro_basico.jpg", price: "A consultar",
-                desc: "Libro estándar con encuadernación en rústica. Ideal para publicaciones económicas.",
-                options: [{ name: "Páginas", values: ["50", "100", "150", "200"] }, { name: "Papel interior", values: ["80g offset", "90g ahuesado"] }],
-                infoPage: "productos/publicaciones/libro-basico.html"
-            },
+            // ID 52 (Libro Básico Rústica) eliminado (consolidado en ID 51)
 
             // ========================================================
-            // CATEGORÍA: SOPORTES PUBLICITARIOS (4 productos)
+            // CATEGORÍA: SOPORTES PUBLICITARIOS
             // ========================================================
             {
-                id: 60, name: "Roll Up", cat: "soportes", img: "assets/products/soportes_rollup.jpg", price: "A consultar",
-                desc: "Expositor autoenrollable de 85x200cm. Incluye estructura y bolsa de transporte.",
-                options: [{ name: "Material", values: ["Lona Frontlit", "Polipropileno Opaco"] }],
+                id: 60,
+                name: "Roll Up",
+                cat: "soportes",
+                img: "assets/products/soportes_rollup.jpg",
+                desc: "Expositor autoenrollable de 85x206cm. Incluye estructura y bolsa de transporte.",
+                options: [],
                 infoPage: "productos/soportes/rollup.html"
             },
-            {
-                id: 61, name: "Display Sobremesa", cat: "soportes", img: "assets/products/soportes_display.jpg", price: "A consultar",
-                desc: "Display publicitario para mostrador. Compacto y efectivo.",
-                options: [{ name: "Tamaño", values: ["A4", "A5"] }, { name: "Material", values: ["PVC", "Cartón"] }],
-                infoPage: "productos/soportes/display.html"
-            },
-            {
-                id: 62, name: "X-Banner", cat: "soportes", img: "assets/products/soportes_xbanner.jpg", price: "A consultar",
-                desc: "Estructura en X portátil para banners. Fácil montaje y transporte.",
-                options: [{ name: "Tamaño", values: ["60x160cm", "80x180cm"] }],
-                infoPage: "productos/soportes/xbanner.html"
-            },
-            {
-                id: 63, name: "Golf Banner", cat: "soportes", img: "assets/products/soportes_golf_banner.jpg", price: "A consultar",
-                desc: "Bandera publicitaria tipo vela. Ideal para exteriores y eventos.",
-                options: [{ name: "Altura", values: ["2.5m", "3m", "4m"] }, { name: "Base", values: ["Cruzeta", "Agua"] }],
-                infoPage: "productos/soportes/golf-banner.html"
-            },
+            // ID 61 (Display Sobremesa) eliminado
+            // ID 62 (X-Banner) eliminado
+            // ID 63 (Golf Banner) eliminado
 
             // =========================================
-            // CATEGORÍA: DECORACIÓN (5 productos)
+            // CATEGORÍA: DECORACIÓN
             // =========================================
             {
-                id: 70, name: "Fotocuadros", cat: "decoracion", img: "assets/products/decoracion_fotocuadros.jpg", price: "A consultar",
+                id: 70,
+                name: "Lienzos",
+                cat: "decoracion",
+                img: "assets/products/decoracion_fotocuadros.jpg",
                 desc: "Impresión sobre lienzo montado en bastidor. Decoración de calidad.",
-                options: [{ name: "Tamaño", values: ["30x40cm", "40x60cm", "60x80cm"] }, { name: "Grosor", values: ["2cm", "4cm"] }],
+                options: [
+                    { name: "Tamaño", values: ["30x40cm", "40x60cm", "60x80cm"] }
+                ],
                 infoPage: "productos/decoracion/fotocuadros.html"
             },
-            {
-                id: 71, name: "Wallpaper", cat: "decoracion", img: "assets/products/decoracion_wallpaper.jpg", price: "A consultar",
-                desc: "Papel pintado personalizado para paredes. Instalación fácil.",
-                options: [{ name: "Acabado", values: ["Mate", "Satinado"] }, { name: "Material", values: ["Papel", "Vinilo"] }],
-                infoPage: "productos/decoracion/wallpaper.html"
-            },
-            {
-                id: 72, name: "Calendarios Pared", cat: "decoracion", img: "assets/products/decoracion_calendarios_pared.jpg", price: "A consultar",
-                desc: "Calendarios personalizados para pared. Varios formatos disponibles.",
-                options: [{ name: "Tamaño", values: ["A3", "A2"] }, { name: "Hojas", values: ["12", "13"] }],
-                infoPage: "productos/decoracion/calendarios-pared.html"
-            },
-            {
-                id: 73, name: "Calendarios Sobremesa", cat: "decoracion", img: "assets/products/decoracion_calendarios_sobremesa.jpg", price: "A consultar",
-                desc: "Calendarios de sobremesa corporativos. Base resistente incluida.",
-                options: [{ name: "Formato", values: ["Horizontal", "Vertical"] }, { name: "Hojas", values: ["12", "13"] }],
-                infoPage: "productos/decoracion/calendarios-sobremesa.html"
-            },
-            {
-                id: 74, name: "Imanes Decorativos", cat: "decoracion", img: "assets/products/decoracion_imanes.jpg", price: "A consultar",
-                desc: "Imanes personalizados para nevera. Ideal para promociones y recuerdos.",
-                options: [{ name: "Forma", values: ["Rectangular", "Cuadrado", "Troquelado"] }],
-                infoPage: "productos/decoracion/imanes-decorativos.html"
-            },
+            // ID 71 (Wallpaper) eliminado
+            // ID 72 (Calendarios Pared) - ahora es el ID 72 unificado en Papelería
+            // ID 73 (Calendarios Sobremesa) - consolidado en ID 72 en Papelería
+            // ID 74 (Imanes Decorativos) eliminado
 
             // =====================================
-            // CATEGORÍA: VINILOS (2 productos)
+            // CATEGORÍA: VINILOS
             // =====================================
             {
-                id: 101, name: "Vinilos Impresos", cat: "vinilos", img: "assets/products/vinilos.jpg", price: "50€/m²",
+                id: 101,
+                name: "Vinilos Impresos",
+                cat: "vinilos",
+                img: "assets/products/vinilos.jpg",
                 desc: "Vinilo con impresión digital a todo color. Ideal para vehículos y escaparates.",
-                options: [{ name: "Tipo", values: ["Monomérico", "Polimérico", "Cast"] }, { name: "Laminado", values: ["Sin laminar", "Mate", "Brillo"] }],
+                options: [
+                    { name: "Laminado", values: ["Sin laminar", "Mate", "Brillo"] }
+                ],
                 infoPage: "productos/vinilos/vinilos-impresos.html"
             },
             {
-                id: 102, name: "Vinilos de Corte", cat: "vinilos", img: "assets/products/vinilos_corte.png", price: "30€/m²",
-                desc: "Vinilo adhesivo de corte para rotulación. Durabilidad exterior hasta 7 años.",
-                options: [{ name: "Color", values: ["Negro", "Blanco", "Rojo", "Azul", "Verde", "Otros"] }, { name: "Acabado", values: ["Mate", "Brillo", "Metalizado"] }],
+                id: 102,
+                name: "Vinilos de Corte",
+                cat: "vinilos",
+                img: "assets/products/vinilos_corte.png",
+                desc: "Vinilo adhesivo de corte para rotulación.",
+                options: [
+                    { name: "Color", values: ["Negro", "Blanco", "Rojo", "Azul", "Verde", "Otros"] }
+                ],
                 infoPage: "productos/vinilos/vinilos-corte.html"
             },
 
             // ===================================
-            // CATEGORÍA: LONAS (4 productos)
+            // CATEGORÍA: LONAS
             // ===================================
             {
-                id: 110, name: "Frontlit", cat: "lonas", img: "assets/products/lonas_frontlit.png", price: "50€/m²",
+                id: 110,
+                name: "Frontlit",
+                cat: "lonas",
+                img: "assets/products/lonas_frontlit.png",
                 desc: "Lona publicitaria estándar para exterior. Alta resistencia a la intemperie.",
-                options: [{ name: "Acabado", values: ["Con ojales", "Sin ojales", "Con bolsillo"] }],
+                options: [
+                    { name: "Acabado", values: ["Con ojales", "Sin ojales", "Con bolsillo"] }
+                ],
                 infoPage: "productos/lonas/frontlit.html"
             },
+            // ID 111 (Doble Cara) eliminado
+            // ID 112 (Retroiluminables) eliminado
             {
-                id: 111, name: "Doble Cara", cat: "lonas", img: "assets/products/lonas_doble_cara.png", price: "A consultar",
-                desc: "Lona impresa por ambas caras. Visibilidad completa.",
-                options: [{ name: "Acabado", values: ["Con ojales", "Con bastidor"] }],
-                infoPage: "productos/lonas/doble-cara.html"
-            },
-            {
-                id: 112, name: "Retroiluminables", cat: "lonas", img: "assets/products/lonas_retroiluminables.png", price: "A consultar",
-                desc: "Lona translúcida para retroiluminación. Ideal para cajas de luz.",
-                options: [{ name: "Gramaje", values: ["280g", "340g"] }],
-                infoPage: "productos/lonas/retroiluminables.html"
-            },
-            {
-                id: 113, name: "Microperforada", cat: "lonas", img: "assets/products/lonas_microperforada.png", price: "A consultar",
-                desc: "Lona microperforada para cristales. Visión one-way.",
-                options: [{ name: "Perforación", values: ["30%", "50%"] }],
+                id: 113,
+                name: "Microperforada",
+                cat: "lonas",
+                img: "assets/products/lonas_microperforada.png",
+                desc: "Lona microperforada ideal para manifestaciones.",
+                options: [],
                 infoPage: "productos/lonas/microperforada.html"
             },
 
+            // ======================================== 
+            // CATEGORÍA: FLEXIBLES - ELIMINADA
             // ========================================
-            // CATEGORÍA: FLEXIBLES (3 productos)
-            // ========================================
-            {
-                id: 120, name: "Papel Flexible", cat: "flexibles", img: "assets/products/flexibles_papel.png", price: "35€/m²",
-                desc: "Impresión sobre papel póster. Acabado mate o fotográfico.",
-                options: [{ name: "Tipo", values: ["Póster 150g Mate", "Fotográfico 240g"] }],
-                infoPage: "productos/flexibles/papel-flexible.html"
-            },
-            {
-                id: 121, name: "Plástico Flexible", cat: "flexibles", img: "assets/products/flexibles_plastico.png", price: "A consultar",
-                desc: "Impresión sobre material plástico flexible. Resistente al agua.",
-                options: [{ name: "Material", values: ["Polipropileno", "Lona suave"] }],
-                infoPage: "productos/flexibles/plastico-flexible.html"
-            },
-            {
-                id: 122, name: "Imán Flexible", cat: "flexibles", img: "assets/products/flexibles_iman.png", price: "A consultar",
-                desc: "Impresión sobre lámina magnética. Para vehículos y superficies metálicas.",
-                options: [{ name: "Grosor", values: ["0.4mm", "0.7mm"] }],
-                infoPage: "productos/flexibles/iman-flexible.html"
-            },
+            // ID 120 (Papel Flexible) eliminado
+            // ID 121 (Plástico Flexible) eliminado
+            // ID 122 (Imán Flexible) eliminado
 
             // =====================================
-            // CATEGORÍA: RÍGIDOS (8 productos)
+            // CATEGORÍA: RÍGIDOS
             // =====================================
             {
-                id: 130, name: "Metacrilato", cat: "rigidos", img: "assets/products/rigidos_metacrilato.jpg", price: "38€/m²",
+                id: 130,
+                name: "Metacrilato",
+                cat: "rigidos",
+                img: "assets/products/rigidos_metacrilato.jpg",
                 desc: "Impresión sobre metacrilato transparente. Acabado premium y elegante.",
-                options: [{ name: "Grosor", values: ["3mm", "5mm"] }, { name: "Impresión", values: ["Directa", "Trasera"] }],
+                options: [
+                    { name: "Grosor", values: ["3mm", "5mm"] },
+                    { name: "Impresión", values: ["Directa", "Trasera"] }
+                ],
                 infoPage: "productos/rigidos/metacrilato.html"
             },
+            // ID 131 (Cartón) eliminado
+            // ID 132 (PVC) eliminado
             {
-                id: 131, name: "Cartón", cat: "rigidos", img: "assets/products/rigidos_carton.jpg", price: "A consultar",
-                desc: "Impresión sobre cartón pluma. Ligero y económico.",
-                options: [{ name: "Grosor", values: ["3mm", "5mm"] }],
-                infoPage: "productos/rigidos/carton.html"
-            },
-            {
-                id: 132, name: "PVC", cat: "rigidos", img: "assets/products/rigidos_pvc.jpg", price: "A consultar",
-                desc: "Impresión sobre PVC espumado. Resistente para interior y exterior.",
-                options: [{ name: "Grosor", values: ["3mm", "5mm", "10mm"] }],
-                infoPage: "productos/rigidos/pvc.html"
-            },
-            {
-                id: 133, name: "Forex", cat: "rigidos", img: "assets/products/rigidos_forex.jpg", price: "A consultar",
+                id: 133,
+                name: "Forex",
+                cat: "rigidos",
+                img: "assets/products/rigidos_forex.jpg",
                 desc: "Soporte rígido de PVC expandido. Ideal para señalética.",
-                options: [{ name: "Grosor", values: ["3mm", "5mm", "10mm"] }],
+                options: [
+                    { name: "Grosor", values: ["3mm", "5mm", "10mm"] }
+                ],
                 infoPage: "productos/rigidos/forex.html"
             },
             {
-                id: 134, name: "Foam", cat: "rigidos", img: "assets/products/rigidos_foam.jpg", price: "A consultar",
+                id: 134,
+                name: "Foam",
+                cat: "rigidos",
+                img: "assets/products/rigidos_foam.jpg",
                 desc: "Cartón pluma ligero. Perfecto para exposiciones y presentaciones.",
-                options: [{ name: "Grosor", values: ["3mm", "5mm", "10mm"] }],
+                options: [
+                    { name: "Grosor", values: ["3mm", "5mm", "10mm"] }
+                ],
                 infoPage: "productos/rigidos/foam.html"
             },
             {
-                id: 135, name: "Dibond", cat: "rigidos", img: "assets/products/rigidos_dibond.jpg", price: "A consultar",
+                id: 135,
+                name: "Dibond",
+                cat: "rigidos",
+                img: "assets/products/rigidos_dibond.jpg",
                 desc: "Panel de aluminio composite. Máxima resistencia y durabilidad.",
-                options: [{ name: "Grosor", values: ["3mm"] }, { name: "Acabado", values: ["Blanco", "Plata cepillado"] }],
+                options: [
+                    { name: "Grosor", values: ["3mm"] },
+                    { name: "Acabado", values: ["Blanco", "Plata cepillado"] }
+                ],
                 infoPage: "productos/rigidos/dibond.html"
             },
+            // ID 136 (Polipropileno Celular) eliminado
+            // ID 137 (Vidrio Acrílico) eliminado
+
+            // ===========================================
+            // CATEGORÍA: ROTULACIÓN (NUEVA)
+            // ===========================================
             {
-                id: 136, name: "Polipropileno Celular", cat: "rigidos", img: "assets/products/rigidos_polipropileno.jpg", price: "A consultar",
-                desc: "Material ligero y resistente. Reutilizable y ecológico.",
-                options: [{ name: "Grosor", values: ["3mm", "5mm"] }, { name: "Color", values: ["Blanco", "Transparente"] }],
-                infoPage: "productos/rigidos/polipropileno.html"
+                id: 200,
+                name: "Rotulación Vehículos/Furgonetas",
+                cat: "rotulacion",
+                img: "assets/products/rotulacion_vehiculos.jpg",
+                desc: "Rotulación profesional para vehículos y furgonetas. Vinilo de alta calidad resistente a la intemperie.",
+                consultar: true,
+                infoPage: "#"
             },
             {
-                id: 137, name: "Vidrio Acrílico", cat: "rigidos", img: "assets/products/carteles.jpg", price: "A consultar",
-                desc: "Alternativa al vidrio, más ligera y resistente. Transparencia óptima.",
-                options: [{ name: "Grosor", values: ["2mm", "3mm"] }],
-                infoPage: "productos/rigidos/vidrio-acrilico.html"
+                id: 201,
+                name: "Rotulación Escaparates/Rótulos",
+                cat: "rotulacion",
+                img: "assets/products/rotulacion_escaparates.jpg",
+                desc: "Rotulación para escaparates y rótulos. Vinilo de corte e impresión para máxima visibilidad.",
+                consultar: true,
+                infoPage: "#"
             }
         ];
 
@@ -2046,28 +2213,29 @@
         }
 
         function clearCart() {
-            if (confirm('¿Seguro que quieres vaciar el carrito?')) {
+            ToastManager.confirm('¿Seguro que quieres vaciar el carrito?', () => {
                 CartManager.clearCart();
-            }
+                ToastManager.success('Carrito vaciado correctamente');
+            });
         }
 
         function sendCartWhatsApp() {
             const message = CartManager.generateMessage();
             if (!message) {
-                alert('El carrito está vacío');
+                ToastManager.error('El carrito está vacío');
                 return;
             }
             if (CONTACT_CONFIG.whatsappEnabled && CONTACT_CONFIG.whatsapp) {
                 window.open(`https://wa.me/${CONTACT_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
             } else {
-                alert('WhatsApp no disponible. Por favor usa Email o llámanos.');
+                ToastManager.warning('WhatsApp no disponible. Por favor usa Email o llámanos.');
             }
         }
 
         function sendCartEmail() {
             const message = CartManager.generateMessage();
             if (!message) {
-                alert('El carrito está vacío');
+                ToastManager.error('El carrito está vacío');
                 return;
             }
             window.location.href = `mailto:${CONTACT_CONFIG.email}?subject=Solicitud de presupuesto&body=${encodeURIComponent(message)}`;
@@ -2099,7 +2267,7 @@
             if (currentProduct.infoPage) {
                 window.open(currentProduct.infoPage, '_blank');
             } else {
-                alert('Para más información sobre este producto, por favor contáctanos por teléfono o email.');
+                ToastManager.info('Para más información sobre este producto, por favor contáctanos por teléfono o email.');
             }
         }
         // PRODUCT MODAL
@@ -2114,17 +2282,55 @@
             document.getElementById('modal-title').textContent = p.name;
             document.getElementById('modal-desc').textContent = p.desc;
             document.getElementById('modal-cat').textContent = getCategoryName(p.cat);
-            document.getElementById('modal-price-badge').textContent = p.price || 'A consultar';
+            // Precio eliminado
+            // document.getElementById('modal-price-badge').textContent = p.price || 'A consultar';
 
             const container = document.getElementById('modal-options-container');
-            container.innerHTML = p.options.map(opt => `
-                <div>
-                    <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">${opt.name}</label>
-                    <select class="option-select w-full p-2 bg-white border border-gray-200 rounded text-sm focus:border-temper-green focus:ring-1 focus:ring-temper-green">
-                        ${opt.values.map(v => `<option value="${v}">${v}</option>`).join('')}
-                    </select>
+
+            // Soporte para productos con "consultar"
+            if (p.consultar) {
+                container.innerHTML = `
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <p class="text-sm font-bold text-temper-dark flex items-center gap-2">
+                            <i class="fas fa-info-circle text-blue-500"></i>
+                            Consultar tamaños y cantidades
+                        </p>
+                    </div>
+                `;
+            } else if (p.options && p.options.length > 0) {
+                container.innerHTML = p.options.map(opt => `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">${opt.name}</label>
+                        <select class="option-select w-full p-2 bg-white border border-gray-200 rounded text-sm focus:border-temper-green focus:ring-1 focus:ring-temper-green">
+                            ${opt.values.map(v => `<option value="${v}">${v}</option>`).join('')}
+                        </select>
+                    </div>
+                `).join('');
+            } else {
+                // Producto sin opciones ni consultar
+                container.innerHTML = '';
+            }
+
+            // BANNER INFO TÉCNICA
+            const encodedName = encodeURIComponent(p.name);
+            const whatsappText = encodeURIComponent(`Hola, necesito información técnica sobre ${p.name}`);
+            const emailSubject = encodeURIComponent(`Consulta técnica - ${p.name}`);
+
+            const bannerHtml = `
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-300 rounded-xl p-4 mt-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fas fa-file-pdf text-blue-600 text-xl"></i>
+                        <h4 class="font-bold text-temper-dark text-sm">Formato de envío preferido: PDF</h4>
+                    </div>
+                    <p class="text-gray-700 text-xs mb-3">
+                        Para garantizar la mejor calidad, te recomendamos enviarnos tus archivos en formato <strong>PDF</strong>. 
+                        Para más información o detalles técnicos, contáctanos.
+                    </p>
+                   
                 </div>
-            `).join('');
+            `;
+
+            container.insertAdjacentHTML('beforeend', bannerHtml);
 
             document.getElementById('product-modal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
@@ -2166,17 +2372,8 @@
             });
 
             CartManager.addItem(currentProduct, options);
+            ToastManager.success(`"${currentProduct.name}" añadido al carrito`);
             closeModal();
-
-            // Show brief confirmation
-            const btn = event.target;
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-check"></i> Añadido';
-            btn.classList.add('bg-green-500');
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.classList.remove('bg-green-500');
-            }, 1500);
         }
 
         // PRODUCTS RENDERING
@@ -2192,7 +2389,8 @@
                 'vinilos': 'Vinilos',
                 'lonas': 'Lonas',
                 'flexibles': 'Flexibles',
-                'rigidos': 'Rígidos'
+                'rigidos': 'Rígidos',
+                'rotulacion': 'Rotulación'
             };
             return names[cat] || cat;
         }
@@ -2202,7 +2400,6 @@
                 <article class="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer h-full" onclick="openModal(${p.id})">
                     <div class="relative h-40 overflow-hidden bg-gray-100">
                         <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
-                        ${p.price ? `<div class="absolute top-2 right-2 bg-temper-green text-white text-xs font-bold px-2 py-1 rounded shadow-lg">${p.price}</div>` : ''}
                     </div>
                     <div class="p-4 flex flex-col flex-grow">
                         <span class="text-[10px] font-bold text-gray-400 uppercase mb-1">${getCategoryName(p.cat)}</span>
@@ -2257,7 +2454,18 @@
                 e.target.classList.add('active', 'bg-temper-dark', 'text-white');
                 e.target.classList.remove('bg-gray-100', 'text-gray-600');
 
-                const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+                // Filtro especial "imprenta" (multi-categoría)
+                const imprentaCategories = ['digital', 'papeleria', 'publicaciones', 'encuadernacion'];
+                let filtered;
+
+                if (cat === 'all') {
+                    filtered = products;
+                } else if (cat === 'imprenta') {
+                    filtered = products.filter(p => imprentaCategories.includes(p.cat));
+                } else {
+                    filtered = products.filter(p => p.cat === cat);
+                }
+
                 renderProducts(filtered);
             });
         });
