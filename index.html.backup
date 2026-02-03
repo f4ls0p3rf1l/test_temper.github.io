@@ -1,0 +1,2413 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemperDigital Madrid | Imprenta Online Profesional - Impresión Digital y Gran Formato</title>
+    <meta name="description"
+        content="Imprenta online en Madrid especializada en impresión digital de alta calidad, gran formato, cartelería, vinilos, encuadernación y papelería corporativa. Presupuesto online y entrega rápida en toda España.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Fuentes e Iconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "TemperDigital",
+      "image": "assets/logo.png",
+      "description": "Imprenta online profesional en Madrid especializada en impresión digital y gran formato",
+      "@id": "https://temperdigital.com",
+      "url": "https://temperdigital.com",
+      "telephone": "+34917391370",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Plaza Mondariz 10",
+        "addressLocality": "Madrid",
+        "postalCode": "28029",
+        "addressCountry": "ES"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.4780594,
+        "longitude": -3.7076426
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    }
+    </script>
+
+    <!-- Configuración de Marca -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        temper: {
+                            dark: '#1a171b',
+                            green: '#91bd10',
+                            greenDark: '#7da30e',
+                            gray: '#f4f4f5',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a171b;
+            overflow-x: hidden;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(26, 23, 27, 0.9), rgba(26, 23, 27, 0.7)), url('assets/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #product-modal,
+        #cart-drawer {
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-link.active {
+            color: #91bd10;
+            font-weight: 700;
+        }
+
+        /* Swiper customization */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #91bd10;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 18px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #91bd10;
+        }
+
+        /* CAROUSEL PAGINATION - BELOW images */
+        .swiper-pagination {
+            position: static !important;
+            margin-top: 20px;
+        }
+
+        /* HEADER - Solid background for readability */
+        header {
+            background: #0f0e10 !important;
+            border-bottom: 2px solid #91bd10 !important;
+        }
+
+        header .nav-link,
+        header nav button {
+            color: #e5e7eb !important;
+        }
+
+        header .nav-link:hover,
+        header nav button:hover {
+            color: #91bd10 !important;
+        }
+
+        /* Cart drawer */
+        #cart-drawer {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        /* Cart drawer */
+        #cart-drawer {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        /* Image modal in works section */
+        #image-modal {
+            backdrop-filter: blur(8px);
+        }
+
+        #image-modal img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVBAR -->
+    <header
+        class="bg-temper-dark/98 backdrop-blur-lg border-b border-temper-green/20 sticky top-0 z-50 shadow-xl transition-all duration-300"
+        id="main-header">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" onclick="showSection('home')" class="flex items-center gap-3 group ml-4">
+                <img src="assets/logo.png" alt="TemperServices - Imprenta Digital en Madrid"
+                    class="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105">
+            </a>
+
+            <nav class="hidden md:flex gap-8 items-center text-sm font-medium text-gray-600">
+                <button onclick="showSection('products')"
+                    class="nav-link hover:text-temper-green transition-colors uppercase tracking-wide">Productos</button>
+                <button onclick="showSection('prices')"
+                    class="nav-link hover:text-temper-green transition-colors uppercase tracking-wide">Precios</button>
+                <button onclick="showSection('works')"
+                    class="nav-link hover:text-temper-green transition-colors uppercase tracking-wide">Nuestros
+                    Trabajos</button>
+                <button onclick="scrollToContact()"
+                    class="nav-link hover:text-temper-green transition-colors uppercase tracking-wide">Contacto</button>
+
+                <button onclick="openCart()"
+                    class="relative ml-4 text-temper-dark hover:text-temper-green transition-colors">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cart-badge"
+                        class="absolute -top-2 -right-2 bg-temper-green text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+
+                <a href="tel:+34917391370"
+                    class="bg-temper-dark text-white px-5 py-2 rounded-full hover:bg-temper-green transition-all shadow-lg shadow-temper-dark/20 flex items-center gap-2 font-bold text-xs uppercase">
+                    <i class="fas fa-phone-alt"></i> 91 739 13 70
+                </a>
+            </nav>
+
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                class="md:hidden text-2xl text-temper-dark p-2 hover:text-temper-green transition-colors"
+                aria-label="Abrir menú" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl h-screen md:h-auto pb-20">
+            <div class="flex flex-col p-6 gap-4 text-lg font-medium text-center">
+                <button onclick="showSection('products'); toggleMobileMenu()"
+                    class="w-full py-3 hover:bg-gray-50 rounded-lg">Productos</button>
+                <button onclick="showSection('prices'); toggleMobileMenu()"
+                    class="w-full py-3 hover:bg-gray-50 rounded-lg">Precios</button>
+                <button onclick="showSection('works'); toggleMobileMenu()"
+                    class="w-full py-3 hover:bg-gray-50 rounded-lg">Nuestros Trabajos</button>
+                <button onclick="scrollToContact(); toggleMobileMenu()"
+                    class="w-full py-3 hover:bg-gray-50 rounded-lg">Contacto</button>
+                <div class="border-t border-gray-100 my-2"></div>
+                <a href="tel:+34917391370" class="text-temper-green font-bold text-xl py-2"><i
+                        class="fas fa-phone mr-2"></i> Llamar Ahora</a>
+            </div>
+        </div>
+    </header>
+    <div id="main-container">
+        <!-- SECCIÓN HERO (HOME) -->
+        <section id="home-section" class="section-view">
+            <div class="hero-bg text-white py-20 md:py-32 relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-temper-dark via-temper-dark/90 to-transparent"></div>
+                <div class="container mx-auto px-4 relative z-10">
+                    <div class="max-w-3xl animate-[fadeIn_0.8s_ease-out]">
+                        <div
+                            class="inline-flex items-center gap-2 bg-temper-green/20 border border-temper-green/30 text-temper-green text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-widest backdrop-blur-sm">
+                            <span class="w-2 h-2 rounded-full bg-temper-green animate-pulse"></span>
+                            Imprenta Digital Madrid
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                            Tu imprenta <br>
+                            <span class="text-temper-green">profesional y ágil.</span>
+                        </h1>
+                        <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-xl leading-relaxed font-light">
+                            Impresión digital, gran formato y papelería corporativa. Gestiona tus pedidos online con
+                            asesoramiento experto y entrega en toda la península.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="showSection('products')"
+                                class="bg-temper-green text-temper-dark px-8 py-4 rounded-lg font-bold hover:bg-white transition-all shadow-[ 0_0_30px_rgba(145,189,16,0.4)] text-center flex items-center justify-center gap-2">
+                                Ver Catálogo Completo <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button onclick="showSection('works')"
+                                class="bg-transparent border border-white/30 text-white px-8 py-4 rounded-lg font-bold hover:bg-white/10 transition-all text-center">
+                                Ver Nuestros Trabajos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOME SLIDER: Servicios -->
+            <div class="bg-gray-50 py-16">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-bold text-temper-dark mb-2">Nuestros Servicios</h2>
+                        <p class="text-gray-500">Soluciones completas de impresión para tu negocio</p>
+                    </div>
+
+                    <div class="swiper home-services-slider">
+                        <div class="swiper-wrapper">
+                            <!-- Work 1: Gran Formato -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior
+                                        </h4>
+                                        <p class="text-sm text-gray-500">Impresión digital gran formato en lona PVC para
+                                            fachada, con ojales y refuerzo</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 2: Papelería -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/papeleria_tarjetas_visita.jpg"
+                                        alt="Tarjetas de Visita Premium" class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/papeleria_tarjetas_visita.jpg', 'Tarjetas de Visita Premium')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Tarjetas de Visita</h4>
+                                        <p class="text-sm text-gray-500">Acabado premium con plastificado mate y
+                                            barniz selectivo UVI</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 3: Vinilos -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/3.png" alt="Rotulación de Escaparates"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
+                                        </h4>
+                                        <p class="text-sm text-gray-500">Vinilo impreso para imagen de marca y
+                                            decoración comercial
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 4: Encuadernación -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/encuadernacion_espiral_color.jpg"
+                                        alt="Encuadernación de Proyectos"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/encuadernacion_espiral_color.jpg', 'Encuadernación de Proyectos')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Tesis y Proyectos</h4>
+                                        <p class="text-sm text-gray-500">Impresión y encuadernación profesional de
+                                            documentos corporativos</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 5: Rígidos -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/4.png" alt="Rótulo de Fachada"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada</h4>
+                                        <p class="text-sm text-gray-500">Rotulación exterior en panel rígido con
+                                            tipografía
+                                            corporativa</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 6: Digital / Horeca -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/digital_cartas_restaurante.jpg"
+                                        alt="Cartas de Restaurante" class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/digital_cartas_restaurante.jpg', 'Cartas de Restaurante')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Menús para Hostelería</h4>
+                                        <p class="text-sm text-gray-500">Diseño e impresión de cartas resistentes y
+                                            duraderas</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 7: Vehículos -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/nuestros_trabajos/6.png" alt="Vinilado de vehículos"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
+                                        <p class="text-sm text-gray-500">Rotulación de flota con vinilo
+                                            impreso laminado de alta calidad</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work 8: Publicaciones -->
+                            <div class="swiper-slide">
+                                <div
+                                    class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                    <img src="assets/products/publicaciones_libro_basico.jpg" alt="Libros y Revistas"
+                                        class="w-full h-64 object-cover cursor-pointer"
+                                        onclick="openImageModal('assets/products/publicaciones_libro_basico.jpg', 'Publicaciones y Libros')">
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-temper-dark text-lg mb-2">Libros y Revistas</h4>
+                                        <p class="text-sm text-gray-500">Edición de libros en pequeña y mediana tirada
+                                            con acabados profesionales</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mini Catálogo en Home - Productos Destacados -->
+            <div class="bg-white py-16 border-t border-gray-100">
+                <div class="container mx-auto px-4">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold text-temper-dark">Productos Destacados</h2>
+                            <p class="text-gray-500">Nuestras soluciones más populares</p>
+                        </div>
+                        <button onclick="showSection('products')"
+                            class="hidden md:flex items-center gap-2 text-temper-green font-bold hover:underline">
+                            Ver todo el catálogo <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div id="home-products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+                    <div class="mt-10 text-center md:hidden">
+                        <button onclick="showSection('products')"
+                            class="w-full py-4 border-2 border-temper-green text-temper-green rounded-xl font-bold">
+                            Ver Catálogo Completo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GOOGLE REVIEWS SECTION -->
+            <div class="bg-gradient-to-b from-temper-dark to-gray-900 py-16">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <div
+                            class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+                            <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_74x24dp.png"
+                                alt="Google" class="h-5">
+                            <span class="text-white font-semibold text-sm">Reviews</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Lo que dicen nuestros clientes</h2>
+                        <div class="flex items-center justify-center gap-3 mb-2">
+                            <div class="flex gap-1">
+                                <i class="fas fa-star text-yellow-400 text-2xl"></i>
+                                <i class="fas fa-star text-yellow-400 text-2xl"></i>
+                                <i class="fas fa-star text-yellow-400 text-2xl"></i>
+                                <i class="fas fa-star text-yellow-400 text-2xl"></i>
+                                <i class="fas fa-star-half-alt text-yellow-400 text-2xl"></i>
+                            </div>
+                            <span class="text-white text-3xl font-bold">4.7</span>
+                        </div>
+                        <p class="text-gray-400">Basado en más de 100 valoraciones en Google Maps</p>
+                    </div>
+
+                    <div class="swiper reviews-slider">
+                        <div class="swiper-wrapper pb-12">
+                            <!-- Review 1 -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+                                    <div class="flex items-start gap-3 mb-4">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-temper-green flex items-center justify-center text-white font-bold text-lg">
+                                            M
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-temper-dark">María G.</h4>
+                                            <div class="flex gap-0.5 mt-1">
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-600 text-sm leading-relaxed flex-1">
+                                        "Servicio impecable. Necesitaba tarjetas de visita urgentes y me las tuvieron
+                                        listas en 24h con una calidad excepcional. Totalmente recomendable."
+                                    </p>
+                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                        <i class="fab fa-google text-blue-500"></i>
+                                        <span class="text-xs text-gray-500">Hace 2 semanas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review 2 -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+                                    <div class="flex items-start gap-3 mb-4">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-temper-green flex items-center justify-center text-white font-bold text-lg">
+                                            J
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-temper-dark">Javier L.</h4>
+                                            <div class="flex gap-0.5 mt-1">
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-600 text-sm leading-relaxed flex-1">
+                                        "Llevo años trabajando con ellos para mis proyectos de gran formato.
+                                        Profesionalidad, rapidez y buen precio. El trato personal es excelente."
+                                    </p>
+                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                        <i class="fab fa-google text-blue-500"></i>
+                                        <span class="text-xs text-gray-500">Hace 1 mes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review 3 -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+                                    <div class="flex items-start gap-3 mb-4">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-temper-green flex items-center justify-center text-white font-bold text-lg">
+                                            S
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-temper-dark">Sandra M.</h4>
+                                            <div class="flex gap-0.5 mt-1">
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-600 text-sm leading-relaxed flex-1">
+                                        "La mejor imprenta de Madrid sin duda. Hicieron toda la papelería de mi empresa
+                                        y el resultado fue perfecto. Muy atentos y profesionales."
+                                    </p>
+                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                        <i class="fab fa-google text-blue-500"></i>
+                                        <span class="text-xs text-gray-500">Hace 3 semanas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review 4 -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+                                    <div class="flex items-start gap-3 mb-4">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-temper-green flex items-center justify-center text-white font-bold text-lg">
+                                            C
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-temper-dark">Carlos R.</h4>
+                                            <div class="flex gap-0.5 mt-1">
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-600 text-sm leading-relaxed flex-1">
+                                        "Impresión de carteles y vinilos de primera calidad. Los colores quedan
+                                        perfectos y el material es muy resistente. Volveré seguro."
+                                    </p>
+                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                        <i class="fab fa-google text-blue-500"></i>
+                                        <span class="text-xs text-gray-500">Hace 1 semana</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review 5 -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+                                    <div class="flex items-start gap-3 mb-4">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-temper-green flex items-center justify-center text-white font-bold text-lg">
+                                            L
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-temper-dark">Laura P.</h4>
+                                            <div class="flex gap-0.5 mt-1">
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-600 text-sm leading-relaxed flex-1">
+                                        "Muy buena relación calidad-precio. Los flyers para mi evento quedaron geniales
+                                        y la entrega fue puntual. Muy recomendable."
+                                    </p>
+                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                        <i class="fab fa-google text-blue-500"></i>
+                                        <span class="text-xs text-gray-500">Hace 2 meses</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review 6 -->
+                            <div class="swiper-slide">
+                                <div class="bg-white p-6 rounded-2xl shadow-xl h-full flex flex-col">
+                                    <div class="flex items-start gap-3 mb-4">
+                                        <div
+                                            class="w-12 h-12 rounded-full bg-temper-green flex items-center justify-center text-white font-bold text-lg">
+                                            A
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-temper-dark">Antonio F.</h4>
+                                            <div class="flex gap-0.5 mt-1">
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                                <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-600 text-sm leading-relaxed flex-1">
+                                        "Encuadernaciones perfectas para mis proyectos. Atención personalizada y siempre
+                                        dispuestos a ayudar. Son mi imprenta de confianza."
+                                    </p>
+                                    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                        <i class="fab fa-google text-blue-500"></i>
+                                        <span class="text-xs text-gray-500">Hace 3 semanas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+
+                    <!-- CTA to Google Reviews -->
+                    <div class="text-center mt-8">
+                        <a href="https://www.google.com/maps/place/TemperDigital/@40.4780594,-3.7076426,17z"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 bg-white text-temper-dark px-6 py-3 rounded-full font-bold hover:bg-temper-green hover:text-white transition-all shadow-lg">
+                            <i class="fab fa-google"></i>
+                            Ver todas las reseñas en Google
+                            <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PRODUCTOS (CATÁLOGO COMPLETO) -->
+        <section id="products-section" class="section-view hidden bg-white min-h-screen">
+            <div class="bg-temper-dark text-white py-12 mb-8">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Nuestros Productos</h2>
+                    <p class="text-gray-400">Calidad profesional para todas tus necesidades de impresión</p>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-4 pb-20">
+                <div
+                    class="sticky top-[80px] z-30 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-gray-100 mb-8 -mx-2 md:mx-0">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="flex gap-2 flex-wrap justify-center md:justify-start w-full" id="category-filters">
+                            <button
+                                class="filter-btn active bg-temper-dark text-white px-3 md:px-5 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all shadow-md whitespace-nowrap"
+                                data-filter="all">Todos</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-3 md:px-5 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="digital">Digital</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="carteles_planos">Carteles y Planos</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="papeleria">Papelería</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="encuadernacion">Encuadernación</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="publicaciones">Publicaciones</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="soportes">Soportes Pub.</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="decoracion">Decoración</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="vinilos">Vinilos</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="lonas">Lonas</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="flexibles">Flexibles</button>
+                            <button
+                                class="filter-btn bg-gray-100 text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap"
+                                data-filter="rigidos">Rígidos</button>
+                        </div>
+                        <div class="relative w-full md:w-72">
+                            <input type="text" id="search-input" placeholder="Buscar producto..."
+                                class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-temper-green focus:ring-1 focus:ring-temper-green transition-all text-sm">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+
+                <div id="no-results" class="hidden text-center py-20">
+                    <p class="text-gray-500">No encontramos productos con ese criterio.</p>
+                    <button onclick="resetFilters()" class="text-temper-green font-bold mt-2 hover:underline">Ver
+                        todo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PRECIOS -->
+        <section id="prices-section" class="section-view hidden bg-gradient-to-b from-white to-gray-50 min-h-screen">
+            <div class="bg-temper-dark text-white py-12 mb-8">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Tarifas de Precios</h2>
+                    <p class="text-gray-400">Precios competitivos con IVA incluido</p>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-4 pb-20">
+                <!-- Impresión Digital B/N -->
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden mb-8">
+                    <div class="bg-gradient-to-r from-gray-800 to-gray-700 text-white p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-3">
+                            <i class="fas fa-print"></i> Impresión Digital Blanco y Negro
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Tipo</th>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Cantidad</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">A4</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">A3</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Copias manuales y
+                                        archivos</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">1-15</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,15€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,30€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Copias automáticas</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">16-50</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,08€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,20€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Copias automáticas</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">51-500</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,05€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,10€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors bg-temper-green/5">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Copias automáticas</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">501+</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,04€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,08€</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Impresión Digital Color -->
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden mb-8">
+                    <div class="bg-gradient-to-r from-temper-green to-green-600 text-white p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-3">
+                            <i class="fas fa-palette"></i> Impresión Digital Color
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Cantidad</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">A4</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">A3</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">1-10</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,50€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">1,00€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">11-100</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,30€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,60€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors bg-temper-green/5">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">101+</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,25€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">0,50€</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Encuadernación -->
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden mb-8">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-3">
+                            <i class="fas fa-book"></i> Encuadernación con Espirales
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Páginas</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">A4</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">A3</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">1-150 páginas</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">2,50€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">4,00€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors bg-temper-green/5">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">151-400 páginas</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">3,50€</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">6,00€</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Cartelería y Vinilos -->
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden mb-8">
+                    <div class="bg-gradient-to-r from-orange-600 to-orange-500 text-white p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-3">
+                            <i class="fas fa-image"></i> Cartelería y Vinilos (Precio por m²)
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Material</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">Precio (€/m²)
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Vinilo de Corte</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">30€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Papel Póster 150g Mate
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">35€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Impresión Metacrilato
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">38€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Papel Fotográfico 240g
+                                    </td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">50€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Vinilo de Impresión</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">50€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Impresión Lonas</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">50€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors bg-temper-green/5">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Impresión Lienzo</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">80€</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Camisetas -->
+                <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden mb-8">
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-500 text-white p-6">
+                        <h3 class="text-2xl font-bold flex items-center gap-3">
+                            <i class="fas fa-tshirt"></i> Camisetas Personalizadas
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Tipo</th>
+                                    <th class="px-6 py-4 text-right text-sm font-bold text-gray-700">Precio</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Vinilo 1 cara</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">15€</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors bg-temper-green/5">
+                                    <td class="px-6 py-4 text-sm font-medium text-gray-900">Vinilo 2 caras</td>
+                                    <td class="px-6 py-4 text-right text-sm font-bold text-temper-green">25€</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Nota de IVA -->
+                <div class="bg-temper-green/10 border-2 border-temper-green rounded-xl p-6 text-center">
+                    <p class="text-temper-dark font-bold text-lg">
+                        <i class="fas fa-info-circle text-temper-green mr-2"></i>
+                        Todos los precios incluyen IVA
+                    </p>
+                    <p class="text-gray-600 mt-2 text-sm">Consulta precios especiales para grandes volúmenes</p>
+                </div>
+
+                <!-- Nota de servicios a consultar -->
+                <div class="bg-blue-50 border-2 border-blue-400 rounded-xl p-6 text-center mt-6">
+                    <p class="text-temper-dark font-bold text-lg mb-2">
+                        <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+                        ¿No encuentras el servicio que buscas?
+                    </p>
+                    <p class="text-gray-700 text-sm mb-3">Servicios no listados o personalizados están disponibles bajo
+                        consulta</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="tel:+34917391370"
+                            class="inline-flex items-center gap-2 bg-temper-green hover:bg-temper-greenDark text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
+                            <i class="fas fa-phone"></i> Llamar
+                        </a>
+                        <a href="https://wa.me/34642388539"
+                            class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="mailto:info@temperdigital.com"
+                            class="inline-flex items-center gap-2 bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg font-bold text-sm transition-all">
+                            <i class="far fa-envelope"></i> Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN NUESTROS TRABAJOS (GALERÍA CAROUSEL) -->
+        <section id="works-section" class="section-view hidden bg-gray-50 min-h-screen">
+            <div class="bg-white border-b border-gray-200 py-12 mb-8">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-temper-dark mb-2">Nuestros Trabajos</h2>
+                    <p class="text-gray-500">Ejemplos reales de proyectos realizados para nuestros clientes</p>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-4 pb-20">
+                <div class="swiper works-carousel">
+                    <div class="swiper-wrapper">
+                        <!-- Work 1 -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior
+                                    </h4>
+                                    <p class="text-sm text-gray-500">Impresión digital gran formato en lona PVC para
+                                        fachada, con ojales y refuerzo</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Work 2 -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/2.png" alt="Cartelería gran formato para eventos"
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/2.png', 'Cartelería Retroiluminada')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Cartelería Retroiluminada</h4>
+                                    <p class="text-sm text-gray-500">Impresión vinilado para escaparate,
+                                        colores intensos y gran contraste</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Work 3 -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/3.png" alt="Papelería corporativa premium"
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
+                                    </h4>
+                                    <p class="text-sm text-gray-500">Vinilo impreso para imagen de marca
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Work 4 -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/4.png" alt="Flyers promocionales masivos"
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada para
+                                        Negocio</h4>
+                                    <p class="text-sm text-gray-500">Rotulación exterior en panel con tipografía
+                                        corporativa para máxima visibilidad</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Work 5 -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/5.png" alt="Vinilado de vehículos comerciales"
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/5.png', 'Banner Institucional Gran Formato')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Banner Institucional Gran
+                                        Formato
+                                    </h4>
+                                    <p class="text-sm text-gray-500">Lona exterior para campañas y eventos, alta
+                                        visibilidad y acabado profesional</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Work 6 -->
+                        <div class="swiper-slide">
+                            <div
+                                class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                <img src="assets/nuestros_trabajos/6.png" alt="Roll-up para eventos feriales"
+                                    class="w-full h-64 object-cover cursor-pointer"
+                                    onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
+                                <div class="p-6">
+                                    <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
+                                    <p class="text-sm text-gray-500">Rotulación de flota con vinilo
+                                        impreso laminado para publicidad móvil</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- SECCIÓN DETALLE DE PRODUCTO -->
+    <section id="product-detail-section" class="section-view hidden bg-gray-50 min-h-screen">
+        <!-- Breadcrumb y Header -->
+        <div class="bg-white border-b border-gray-200 py-4">
+            <div class="container mx-auto px-4">
+                <button onclick="showSection('products')"
+                    class="text-temper-green hover:text-temper-greenDark font-bold flex items-center gap-2 transition-colors">
+                    <i class="fas fa-arrow-left"></i> Volver al Catálogo
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero Section con Imagen y Info Principal -->
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Imagen del Producto -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 flex items-center justify-center">
+                    <img id="detail-img" src="" alt="" class="max-w-full h-auto max-h-96 object-contain rounded-xl">
+                </div>
+
+                <!-- Información Principal -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h1 id="detail-title" class="text-3xl md:text-4xl font-bold text-temper-dark mb-4"></h1>
+                    <div class="flex items-center gap-4 mb-6">
+                        <span id="detail-price" class="text-2xl font-bold text-temper-green"></span>
+                        <span class="text-sm text-gray-500">(IVA incluido)</span>
+                    </div>
+                    <p id="detail-desc" class="text-gray-600 leading-relaxed mb-8"></p>
+
+                    <!-- Botones de Acción -->
+                    <div class="space-y-3">
+                        <button onclick="addDetailToCart()"
+                            class="w-full bg-temper-green hover:bg-temper-greenDark text-white py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fas fa-cart-plus"></i> Añadir al Carrito
+                        </button>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="sendProductWhatsApp()"
+                                class="bg-[#25D366] hover:bg-[#20bd5a] text-white py-3 rounded-xl font-bold transition-all flex flex-col items-center justify-center gap-1">
+                                <i class="fab fa-whatsapp"></i>
+                                <span class="text-xs">WhatsApp</span>
+                            </button>
+                            <button onclick="sendProductEmail()"
+                                class="bg-gray-700 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-all flex flex-col items-center justify-center gap-1">
+                                <i class="far fa-envelope"></i>
+                                <span class="text-xs">Email</span>
+                            </button>
+                            <a href="tel:+34917391370"
+                                class="bg-white border-2 border-gray-200 text-temper-dark py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 hover:border-temper-green transition-colors">
+                                <i class="fas fa-phone-alt"></i>
+                                <span class="text-xs">Llamar</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs de Información -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <!-- Tab Headers -->
+                <div class="border-b border-gray-200 flex overflow-x-auto">
+                    <button onclick="switchDetailTab('description')" id="tab-description"
+                        class="detail-tab active flex-1 px-6 py-4 font-bold text-sm transition-colors border-b-2 border-temper-green text-temper-green">
+                        Descripción
+                    </button>
+                    <button onclick="switchDetailTab('specs')" id="tab-specs"
+                        class="detail-tab flex-1 px-6 py-4 font-bold text-sm transition-colors border-b-2 border-transparent text-gray-600 hover:text-temper-green">
+                        Especificaciones
+                    </button>
+                    <button onclick="switchDetailTab('uses')" id="tab-uses"
+                        class="detail-tab flex-1 px-6 py-4 font-bold text-sm transition-colors border-b-2 border-transparent text-gray-600 hover:text-temper-green">
+                        Usos
+                    </button>
+                    <button onclick="switchDetailTab('requirements')" id="tab-requirements"
+                        class="detail-tab flex-1 px-6 py-4 font-bold text-sm transition-colors border-b-2 border-transparent text-gray-600 hover:text-temper-green">
+                        Requisitos
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="p-8">
+                    <!-- Description Tab -->
+                    <div id="content-description" class="detail-tab-content">
+                        <h3 class="text-xl font-bold text-temper-dark mb-4">Descripción Detallada</h3>
+                        <p id="detail-full-desc" class="text-gray-600 leading-relaxed mb-6"></p>
+                        <div id="detail-features" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <!-- Specifications Tab -->
+                    <div id="content-specs" class="detail-tab-content hidden">
+                        <h3 class="text-xl font-bold text-temper-dark mb-4">Especificaciones Técnicas</h3>
+                        <div id="detail-specifications" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Uses Tab -->
+                    <div id="content-uses" class="detail-tab-content hidden">
+                        <h3 class="text-xl font-bold text-temper-dark mb-4">Aplicaciones y Usos</h3>
+                        <div id="detail-use-cases" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Requirements Tab -->
+                    <div id="content-requirements" class="detail-tab-content hidden">
+                        <h3 class="text-xl font-bold text-temper-dark mb-4">Requisitos de Archivo</h3>
+                        <div id="detail-requirements-content"
+                            class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+                            <p class="text-gray-700 leading-relaxed"></p>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="font-bold text-temper-dark mb-3">Tiempo de Entrega</h4>
+                            <p id="detail-delivery" class="text-gray-600"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" class="bg-temper-gray py-16 border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold text-temper-dark">Hablemos de tu proyecto</h3>
+                    <p class="text-gray-600">Estamos en Plaza Mondariz, Madrid. Ven a vernos o contáctanos para un
+                        presupuesto personalizado.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a href="tel:+34917391370"
+                            class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:border-temper-green transition-colors group">
+                            <div
+                                class="w-9 h-9 bg-temper-green/10 rounded-full flex items-center justify-center text-temper-green group-hover:bg-temper-green group-hover:text-white transition-colors flex-shrink-0">
+                                <i class="fas fa-phone-alt text-sm"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-tight">Teléfono</p>
+                                <p class="text-xs font-bold text-temper-dark truncate">91 739 13 70</p>
+                            </div>
+                        </a>
+                        <a href="mailto:info@temperdigital.com"
+                            class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100 hover:border-temper-green transition-colors group">
+                            <div
+                                class="w-9 h-9 bg-temper-green/10 rounded-full flex items-center justify-center text-temper-green group-hover:bg-temper-green group-hover:text-white transition-colors flex-shrink-0">
+                                <i class="far fa-envelope text-sm"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-tight">Email</p>
+                                <p class="text-xs font-bold text-temper-dark truncate">info@temperdigital.com</p>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/34642388539"
+                            class="flex items-center gap-3 bg-[#25D366] p-3 rounded-xl shadow-sm border border-[#25D366] hover:bg-[#20bd5a] transition-colors group">
+                            <div
+                                class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors flex-shrink-0">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] text-white/80 font-bold uppercase tracking-tight">WhatsApp</p>
+                                <p class="text-xs font-bold text-white truncate">Escríbenos</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 h-full">
+                            <p class="font-bold text-temper-dark mb-2"><i
+                                    class="fas fa-map-pin text-temper-green mr-2"></i>
+                                Dirección:</p>
+                            <p class="text-gray-600 ml-6 text-sm">Plaza Mondariz 10, 28029 Madrid (Barrio del Pilar)</p>
+                            <div class="ml-6 mt-3 flex flex-col gap-1 text-xs font-bold text-temper-green">
+                                <a href="https://www.google.com/maps/place/Temper+Digital/@40.4780635,-3.7076426,17z"
+                                    target="_blank" class="hover:underline">Ver en Google Maps</a>
+                                <a href="https://maps.apple.com/?q=Temper+Digital+Plaza+Mondariz+10+Madrid"
+                                    target="_blank" class="hover:underline">Apple Maps</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 h-full">
+                            <p class="font-bold text-temper-dark mb-2"><i
+                                    class="fas fa-clock text-temper-green mr-2"></i>
+                                Horario:</p>
+                            <div class="text-gray-600 ml-6 space-y-1 text-sm">
+                                <p><span class="font-semibold">Lunes a Viernes:</span></p>
+                                <p class="ml-4">9:30 - 13:30</p>
+                                <p class="ml-4">16:30 - 19:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="h-[300px] lg:h-auto bg-gray-200 rounded-xl overflow-hidden shadow-md border border-gray-200 relative min-h-[300px]">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.106845239121!2d-3.7076426!3d40.4780594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42299e6368efe5%3A0x16ad95209b5fe343!2sTemper%20Digital!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses"
+                        class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-temper-dark text-white py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-xs text-gray-500 text-center md:text-left">
+                &copy; <span id="year"></span> TemperDigital. Todos los derechos reservados.
+            </div>
+            <div class="flex gap-4 text-xs text-gray-400">
+                <a href="#" class="hover:text-white">Aviso Legal</a>
+                <a href="#" class="hover:text-white">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY BAR MÓVIL -->
+    <div
+        class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 flex shadow-[0_-4px_20px_rgba(0,0,0,0.1)] z-40 pb-safe">
+        <a href="tel:+34917391370"
+            class="flex-1 py-3 flex flex-col items-center justify-center text-gray-600 active:bg-gray-50">
+            <i class="fas fa-phone text-lg mb-1 text-temper-green"></i>
+            <span class="text-[10px] font-medium">Llamar</span>
+        </a>
+        <a href="mailto:info@temperdigital.com"
+            class="flex-1 py-3 flex flex-col items-center justify-center text-gray-600 active:bg-gray-50 border-l border-gray-100">
+            <i class="far fa-envelope text-lg mb-1 text-gray-700"></i>
+            <span class="text-[10px] font-medium">Email</span>
+        </a>
+        <a href="https://wa.me/34642388539"
+            class="flex-1 py-3 flex flex-col items-center justify-center bg-[#25D366] text-white active:bg-[#20bd5a] border-l border-gray-100">
+            <i class="fab fa-whatsapp text-lg mb-1"></i>
+            <span class="text-[10px] font-bold">WhatsApp</span>
+        </a>
+        <button onclick="openCart()"
+            class="flex-1 py-3 flex flex-col items-center justify-center text-gray-600 active:bg-gray-50 border-l border-gray-100 relative">
+            <i class="fas fa-shopping-cart text-lg mb-1 text-temper-dark"></i>
+            <span class="text-[10px] font-medium">Carrito</span>
+            <span id="mobile-cart-badge"
+                class="absolute top-1 right-2 bg-red-500 text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+        </button>
+    </div>
+    <!--CART DRAWER -->
+    <div id="cart-drawer"
+        class="fixed right-0 top-0 h-full w-full md:w-96 bg-white shadow-2xl transform translate-x-full z-[70] flex flex-col">
+        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+            <h3 class="text-xl font-bold text-temper-dark flex items-center gap-2">
+                <i class="fas fa-shopping-cart text-temper-green"></i> Tu Carrito
+            </h3>
+            <button onclick="closeCart()" class="text-gray-400 hover:text-temper-dark transition-colors">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <div id="cart-items-list" class="space-y-4"></div>
+            <!-- Cart items will be inserted here -->
+            <div id="cart-empty" class="text-center py-12">
+                <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                <p class="text-gray-500 font-medium">Tu carrito está vacío</p>
+                <p class="text-gray-400 text-sm mt-2">Añade productos para solicitar presupuesto</p>
+            </div>
+        </div>
+
+        <div id="cart-footer" class="hidden p-6 border-t border-gray-200 space-y-3 bg-gray-50">
+            <button onclick="sendCartWhatsApp()"
+                class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg"
+                id="cart-whatsapp-btn" style="display: flex;">
+                <i class="fab fa-whatsapp text-xl"></i> Enviar por WhatsApp
+            </button>
+            <button onclick="sendCartEmail()"
+                class="w-full bg-temper-green hover:bg-temper-greenDark text-white py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                <i class="far fa-envelope"></i> Enviar por Email
+            </button>
+            <button onclick="clearCart()"
+                class="w-full bg-white border-2 border-gray-200 text-gray-600 py-3 rounded-xl font-bold hover:bg-gray-50 transition-all">
+                Vaciar Carrito
+            </button>
+        </div>
+    </div>
+
+    <!-- OVERLAY FOR CART -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[65] hidden" onclick="closeCart()"></div>
+
+    <!-- MODAL DE DETALLE PRODUCTO -->
+    <div id="product-modal"
+        class="fixed inset-0 z-[60] hidden bg-temper-dark/80 flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-white rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden transform transition-all scale-100 flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh]">
+            <div class="w-full md:w-1/2 bg-gray-100 relative h-64 md:h-auto">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div id="modal-price-badge"
+                    class="absolute top-4 right-4 bg-temper-green text-white text-sm font-bold px-3 py-2 rounded-lg shadow-lg">
+                </div>
+                <button onclick="closeModal()"
+                    class="absolute top-4 left-4 bg-white/20 backdrop-blur-md hover:bg-white/40 text-white w-10 h-10 rounded-full flex items-center justify-center md:hidden">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col overflow-y-auto">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <span id="modal-cat"
+                            class="text-xs font-bold text-temper-green uppercase tracking-wide bg-temper-green/10 px-2 py-1 rounded">Categoría</span>
+                        <h3 id="modal-title"
+                            class="text-2xl md:text-3xl font-extrabold text-temper-dark mt-2 leading-tight">Nombre
+                            Producto</h3>
+                    </div>
+                    <button onclick="closeModal()"
+                        class="hidden md:flex text-gray-400 hover:text-temper-dark transition-colors">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <p id="modal-desc" class="text-gray-600 text-sm mb-6 leading-relaxed"></p>
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 mb-6 space-y-4">
+                    <h4 class="font-bold text-sm text-temper-dark flex items-center gap-2"><i
+                            class="fas fa-sliders-h text-temper-green"></i> Personaliza tu pedido</h4>
+                    <div id="modal-options-container" class="space-y-3"></div>
+                </div>
+                <div class="mt-auto space-y-3">
+                    <button onclick="addToCart()"
+                        class="w-full bg-temper-green hover:bg-temper-greenDark text-white py-3.5 rounded-xl font-bold text-center transition-all flex items-center justify-center gap-2 shadow-lg">
+                        <i class="fas fa-cart-plus"></i> Añadir al Carrito
+                    </button>
+                    <button onclick="openMoreInfo()"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-center transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-info-circle"></i> Más Información
+                    </button>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="sendProductWhatsApp()"
+                            class="bg-[#25D366] hover:bg-[#20bd5a] text-white py-3 rounded-xl font-bold transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span class="text-xs">WhatsApp</span>
+                        </button>
+                        <button onclick="sendProductEmail()"
+                            class="bg-gray-700 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-all flex flex-col items-center justify-center gap-1">
+                            <i class="far fa-envelope text-lg"></i>
+                            <span class="text-xs">Email</span>
+                        </button>
+                        <a href="tel:+34917391370"
+                            class="bg-white border-2 border-gray-200 text-temper-dark py-3 rounded-xl font-bold flex flex-col items-center justify-center gap-1 hover:border-temper-green transition-colors">
+                            <i class="fas fa-phone-alt text-lg"></i>
+                            <span class="text-xs">Llamar</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE IMAGEN -->
+    <div id="image-modal" class="fixed inset-0 z-[80] hidden bg-black/90 flex items-center justify-center p-4"
+        onclick="closeImageModal()">
+        <button onclick="closeImageModal()"
+            class="absolute top-4 right-4 text-white text-4xl hover:text-temper-green transition-colors z-[90]">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="image-modal-content" src="" alt="Trabajo realizado"
+            class="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl">
+        <div id="image-modal-caption"
+            class="absolute bottom-8 left-0 w-full text-center text-white text-xl font-bold drop-shadow-md px-4"></div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>        // CONFIGURATION
+        const CONTACT_CONFIG = {
+            phone: '+34917391370',
+            phoneDisplay: '91 739 13 70',
+            email: 'info@temperdigital.com',
+            whatsapp: null,
+            whatsappEnabled: true
+        };
+
+        const PRICE_LIST = {
+            impresion_digital_bn: {
+                copias_manuales_y_archivos: { rango: "1-15", A4: 0.15, A3: 0.30 },
+                copias_automaticas: [
+                    { rango: "16-50", A4: 0.08, A3: 0.20 },
+                    { rango: "51-500", A4: 0.05, A3: 0.10 },
+                    { rango: "501+", A4: 0.04, A3: 0.08 }
+                ]
+            },
+            impresion_digital_color: [
+                { rango: "1-10", A4: 0.50, A3: 1.00 },
+                { rango: "11-100", A4: 0.30, A3: 0.60 },
+                { rango: "101+", A4: 0.25, A3: 0.50 }
+            ],
+            encuadernacion_espirales: [
+                { rango: "1-150", A4: 2.50, A3: 4.00 },
+                { rango: "151-400", A4: 3.50, A3: 6.00 }
+            ],
+            carteleria_y_vinilos: {
+                impresion_lonas: 50,
+                impresion_papel_poster: { papel_150g_mate: 35, papel_fotografico_240g: 50 },
+                vinilos: { vinilo_corte: 30, vinilo_impresion: 50 },
+                otros: { impresion_metacrilato: 38, impresion_lienzo: 80 },
+                unidad: "€/m²"
+            },
+            camisetas: { vinilo_una_cara: 15, vinilo_dos_caras: 25, unidad: "€" },
+            iva: "incluido"
+        };
+
+        // FEATURED PRODUCTS IDS (showing: Doc Color, Tarjetas, Carteles, Vinilos Corte, Camisetas)
+        const FEATURED_PRODUCT_IDS = [1, 6, 7, 102, 100];
+
+        // CART MANAGEMENT (Session Storage)
+        const CartManager = {
+            getCart() {
+                return JSON.parse(sessionStorage.getItem('temper_cart') || '[]');
+            },
+
+            saveCart(cart) {
+                sessionStorage.setItem('temper_cart', JSON.stringify(cart));
+                this.updateUI();
+            },
+
+            addItem(product, options) {
+                const cart = this.getCart();
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    category: product.cat,
+                    img: product.img,
+                    price: product.price || 'A consultar',
+                    options: options,
+                    quantity: 1,
+                    timestamp: Date.now()
+                });
+                this.saveCart(cart);
+            },
+
+            removeItem(index) {
+                const cart = this.getCart();
+                cart.splice(index, 1);
+                this.saveCart(cart);
+            },
+
+            clearCart() {
+                sessionStorage.removeItem('temper_cart');
+                this.updateUI();
+            },
+
+            updateUI() {
+                const cart = this.getCart();
+                const count = cart.length;
+
+                // Update badges
+                const badge = document.getElementById('cart-badge');
+                const mobileBadge = document.getElementById('mobile-cart-badge');
+
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.classList.remove('hidden');
+                    mobileBadge.textContent = count;
+                    mobileBadge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                    mobileBadge.classList.add('hidden');
+                }
+
+                // Update cart drawer
+                this.renderCartItems();
+            },
+
+            renderCartItems() {
+                const cart = this.getCart();
+                const container = document.getElementById('cart-items');
+                const listContainer = document.getElementById('cart-items-list');
+                const emptyState = document.getElementById('cart-empty');
+                const footer = document.getElementById('cart-footer');
+
+                if (cart.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    listContainer.innerHTML = '';
+                    footer.classList.add('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                footer.classList.remove('hidden');
+
+                listContainer.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <div class="flex gap-3">
+                            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-bold text-sm text-temper-dark truncate">${item.name}</h4>
+                                <p class="text-xs text-gray-500 mt-1">${getCategoryName(item.category)}</p>
+                                <p class="text-xs font-bold text-temper-green mt-1">${item.price}</p>
+                                ${Object.keys(item.options).length > 0 ? `
+                                    <div class="text-xs text-gray-600 mt-2 space-y-1">
+                                        ${Object.entries(item.options).map(([key, val]) => `
+                                            <div><span class="font-medium">${key}:</span> ${val}</div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <button onclick="CartManager.removeItem(${idx})" class="text-red-500 hover:text-red-700 transition-colors">
+                                <i class="fas fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            generateMessage() {
+                const cart = this.getCart();
+                if (cart.length === 0) return '';
+
+                const date = new Date().toLocaleString('es-ES');
+                let message = `📋 Solicitud desde web TemperDigital\n`;
+                message += `🕒 Fecha: ${date}\n\n`;
+                message += `═══════════════════════\n\n`;
+
+                cart.forEach((item, idx) => {
+                    message += `${idx + 1}. ${item.name}\n`;
+                    message += `   Categoría: ${getCategoryName(item.category)}\n`;
+
+                    if (Object.keys(item.options).length > 0) {
+                        message += `   Opciones:\n`;
+                        Object.entries(item.options).forEach(([key, val]) => {
+                            message += `      • ${key}: ${val}\n`;
+                        });
+                    }
+
+                    message += `   Precio mostrado: ${item.price}\n\n`;
+                });
+
+                message += `═══════════════════════\n\n`;
+                message += `💬 Observaciones adicionales:\n\n`;
+                message += `💰 Total estimado: A confirmar\n`;
+                return message;
+            }
+        };
+
+        // PRODUCTS DATA - Catálogo completo organizado por categorías
+        const products = [
+            // =================================
+            // CATEGORÍA: DIGITAL (10 productos)
+            // =================================
+            {
+                id: 1, name: "Copias Digital", cat: "digital", img: "assets/products/digital_copias.jpg", price: "Desde 0,15€",
+                desc: "Impresión digital de alta velocidad para documentos. Ideal para apuntes, informes y archivos cotidianos.",
+                options: [{ name: "Tipo", values: ["Color", "Blanco y Negro"] }, { name: "Tamaño", values: ["A4", "A3"] }, { name: "Caras", values: ["1 cara", "2 caras"] }],
+                infoPage: "productos/digital/copias-digital.html"
+            },
+            {
+                id: 2, name: "Doc Blanco y Negro", cat: "digital", img: "assets/products/digital_doc_bn.jpg", price: "Desde 0,08€",
+                desc: "Documentos en blanco y negro con impresión automática. Precio reducido para grandes volúmenes.",
+                options: [{ name: "Tamaño", values: ["A4", "A3"] }, { name: "Páginas", values: ["1-15", "16-50", "51-500", "501+"] }],
+                infoPage: "productos/digital/doc-blanco-negro.html"
+            },
+            {
+                id: 3, name: "Doc Color", cat: "digital", img: "assets/products/digital_doc_color.jpg", price: "Desde 0,50€",
+                desc: "Documentos a color con calidad fotográfica. Ideal para presentaciones profesionales.",
+                options: [{ name: "Tamaño", values: ["A4", "A3"] }, { name: "Calidad", values: ["Estándar", "Alta calidad"] }],
+                infoPage: "productos/digital/doc-color.html"
+            },
+            {
+                id: 4, name: "Folletos Blanco y Negro", cat: "digital", img: "assets/products/digital_folletos_bn.jpg", price: "Desde 0,10€",
+                desc: "Folletos informativos en blanco y negro. Económicos y eficaces para distribución masiva.",
+                options: [{ name: "Tamaño", values: ["A5", "A4", "DL"] }, { name: "Papel", values: ["80g", "100g", "120g"] }],
+                infoPage: "productos/digital/folletos-bn.html"
+            },
+            {
+                id: 5, name: "Flyers Blanco y Negro", cat: "digital", img: "assets/products/digital_flyers_bn.jpg", price: "Desde 0,12€",
+                desc: "Publicidad económica en formato pequeño. Perfectos para eventos y promociones.",
+                options: [{ name: "Formato", values: ["A6", "A5", "DL"] }, { name: "Cantidad", values: ["100", "250", "500", "1000+"] }],
+                infoPage: "productos/digital/flyers-bn.html"
+            },
+            {
+                id: 6, name: "Folletos Color", cat: "digital", img: "assets/products/digital_folletos_color.jpg", price: "Desde 0,30€",
+                desc: "Folletos a todo color para máximo impacto visual. Ideal para catálogos y presentaciones.",
+                options: [{ name: "Tamaño", values: ["A5", "A4", "DL"] }, { name: "Papel", values: ["135g Brillo", "135g Mate", "170g Couché"] }],
+                infoPage: "productos/digital/folletos-color.html"
+            },
+            {
+                id: 7, name: "Flyers Color", cat: "digital", img: "assets/products/digital_flyers_color.jpg", price: "Desde 0,25€",
+                desc: "Flyers promocionales a todo color. La herramienta publicitaria por excelencia.",
+                options: [{ name: "Tamaño", values: ["A6", "A5", "A4", "DL"] }, { name: "Papel", values: ["135g Brillo", "135g Mate", "170g Couché"] }, { name: "Caras", values: ["1 cara", "2 caras"] }],
+                infoPage: "productos/digital/flyers-color.html"
+            },
+            {
+                id: 8, name: "Tarjetones", cat: "digital", img: "assets/products/digital_tarjetones.jpg", price: "A consultar",
+                desc: "Tarjetones en cartulina rígida. Soporte ideal para publicidad con presencia.",
+                options: [{ name: "Papel", values: ["250g", "300g", "350g"] }, { name: "Plastificado", values: ["No", "Mate", "Brillo"] }],
+                infoPage: "productos/digital/tarjetones.html"
+            },
+            {
+                id: 9, name: "Cartas Restaurante", cat: "digital", img: "assets/products/digital_cartas_restaurante.jpg", price: "A consultar",
+                desc: "Cartas plastificadas para restaurantes. Resistentes al uso intensivo.",
+                options: [{ name: "Tamaño", values: ["A4", "A3", "A5"] }, { name: "Papel", values: ["170g", "250g"] }, { name: "Plastificado", values: ["Mate", "Brillo"] }],
+                infoPage: "productos/digital/cartas-restaurante.html"
+            },
+            {
+                id: 10, name: "Imanes Impresos", cat: "digital", img: "assets/products/digital_imanes.jpg", price: "A consultar",
+                desc: "Imanes personalizados con impresión digital. Alta adherencia para superficies metálicas.",
+                options: [{ name: "Forma", values: ["Rectangular", "Cuadrado", "Circular"] }, { name: "Tamaño", values: ["5x7cm", "7x10cm", "10x15cm"] }],
+                infoPage: "productos/digital/imanes-impresos.html"
+            },
+
+            // ================================================
+            // CATEGORÍA: CARTELES Y PLANOS (2 productos)
+            // ================================================
+            {
+                id: 20, name: "Carteles", cat: "carteles_planos", img: "assets/products/carteles_planos_carteles.jpg", price: "35€/m²",
+                desc: "Máxima visibilidad para eventos y escaparates. Calidad fotográfica en diversos soportes.",
+                options: [{ name: "Tamaño", values: ["A3", "A2", "A1", "A0", "50x70cm", "70x100cm"] }, { name: "Soporte", values: ["Papel fotográfico", "Foam 5mm", "PVC 3mm"] }],
+                infoPage: "productos/carteles-planos/carteles.html"
+            },
+            {
+                id: 21, name: "Planos", cat: "carteles_planos", img: "assets/products/carteles_planos_planos.jpg", price: "Desde 2€",
+                desc: "Impresión técnica para arquitectos e ingenieros. Doblado a A4 incluido.",
+                options: [{ name: "Formato", values: ["A1", "A0"] }, { name: "Tipo", values: ["Líneas B/N", "Líneas Color"] }, { name: "Papel", values: ["Bond 80g", "Vegetal"] }],
+                infoPage: "productos/carteles-planos/planos.html"
+            },
+
+            // =========================================
+            // CATEGORÍA: PAPELERÍA (6 productos)
+            // =========================================
+            {
+                id: 30, name: "Tarjetas de Visita", cat: "papeleria", img: "assets/products/papeleria_tarjetas_visita.jpg", price: "A consultar",
+                desc: "Presentación impecable. Cartulina gráfica de 350gr con opciones de plastificado.",
+                options: [{ name: "Cantidad", values: ["100", "250", "500", "1000"] }, { name: "Acabado", values: ["Sin plastificar", "Plastificado Mate", "Plastificado Brillo"] }],
+                infoPage: "productos/papeleria/tarjetas-visita.html"
+            },
+            {
+                id: 31, name: "Calendarios Bolsillo", cat: "papeleria", img: "assets/products/papeleria_calendarios_bolsillo.jpg", price: "A consultar",
+                desc: "Calendarios de bolsillo personalizados. Formato conveniente y funcional.",
+                options: [{ name: "Cantidad", values: ["100", "250", "500", "1000"] }, { name: "Acabado", values: ["Plastificado"] }],
+                infoPage: "productos/papeleria/calendarios-bolsillo.html"
+            },
+            {
+                id: 32, name: "Blocs Engomados", cat: "papeleria", img: "assets/products/papeleria_blocs.jpg", price: "A consultar",
+                desc: "Blocs de notas personalizados con cabezal engomado. Ideal para empresas.",
+                options: [{ name: "Tamaño", values: ["A5", "A6", "DL"] }, { name: "Hojas", values: ["25", "50", "100"] }],
+                infoPage: "productos/papeleria/blocs-engomados.html"
+            },
+            {
+                id: 33, name: "Cuadernos", cat: "papeleria", img: "assets/products/papeleria_cuadernos.jpg", price: "A consultar",
+                desc: "Cuadernos personalizados con portada a color. Varios formatos y acabados.",
+                options: [{ name: "Tamaño", values: ["A4", "A5"] }, { name: "Páginas", values: ["50", "80", "100"] }],
+                infoPage: "productos/papeleria/cuadernos.html"
+            },
+            {
+                id: 34, name: "Carpetas", cat: "papeleria", img: "assets/products/papeleria_carpetas.jpg", price: "A consultar",
+                desc: "Carpetas corporativas personalizadas. Portada resistente con solapa.",
+                options: [{ name: "Tipo", values: ["Solapa", "Bolsillo", "Anillas"] }, { name: "Material", values: ["Cartón", "Polipropileno"] }],
+                infoPage: "productos/papeleria/carpetas.html"
+            },
+            {
+                id: 35, name: "Sobres", cat: "papeleria", img: "assets/products/papeleria_sobres.jpg", price: "A consultar",
+                desc: "Sobres personalizados para correspondencia corporativa.",
+                options: [{ name: "Tamaño", values: ["DL", "C5", "C4"] }, { name: "Color", values: ["Blanco", "Kraft"] }],
+                infoPage: "productos/papeleria/sobres.html"
+            },
+
+            // =======================================================
+            // CATEGORÍA: PEQUEÑA ENCUADERNACIÓN (6 productos)
+            // =======================================================
+            {
+                id: 40, name: "Espiral/Wire Documento Color", cat: "encuadernacion", img: "assets/products/encuadernacion_espiral_color.jpg", price: "Desde 2,50€",
+                desc: "Encuadernación con espiral para documentos a color. Tapas transparentes incluidas.",
+                options: [{ name: "Formato", values: ["A4", "A3"] }, { name: "Páginas", values: ["Hasta 150", "151-400"] }, { name: "Tipo", values: ["Plástico", "Metálico"] }],
+                infoPage: "productos/encuadernacion/espiral-color.html"
+            },
+            {
+                id: 41, name: "Espiral/Wire Documento B/N", cat: "encuadernacion", img: "assets/products/encuadernacion_espiral_bn.jpg", price: "Desde 2,00€",
+                desc: "Encuadernación profesional para documentos en blanco y negro.",
+                options: [{ name: "Formato", values: ["A4", "A3"] }, { name: "Páginas", values: ["Hasta 150", "151-400"] }],
+                infoPage: "productos/encuadernacion/espiral-bn.html"
+            },
+            {
+                id: 42, name: "Térmica", cat: "encuadernacion", img: "assets/products/encuadernacion_termica.jpg", price: "A consultar",
+                desc: "Encuadernación térmica con lomo cuadrado. Acabado profesional tipo libro.",
+                options: [{ name: "Grosor", values: ["1-3mm", "3-6mm", "6-12mm"] }, { name: "Color lomo", values: ["Negro", "Blanco", "Transparente"] }],
+                infoPage: "productos/encuadernacion/termica.html"
+            },
+            {
+                id: 43, name: "Carpeta Tornillos Color", cat: "encuadernacion", img: "assets/products/encuadernacion_tornillos_color.jpg", price: "A consultar",
+                desc: "Carpetas con tornillos para documentos a color. Reutilizables y resistentes.",
+                options: [{ name: "Formato", values: ["A4", "A3"] }, { name: "Material", values: ["Cartón", "Polipropileno"] }],
+                infoPage: "productos/encuadernacion/tornillos-color.html"
+            },
+            {
+                id: 44, name: "Carpeta Tornillos B/N", cat: "encuadernacion", img: "assets/products/encuadernacion_tornillos_bn.jpg", price: "A consultar",
+                desc: "Carpetas con tornillos para documentos en blanco y negro.",
+                options: [{ name: "Formato", values: ["A4", "A3"] }],
+                infoPage: "productos/encuadernacion/tornillos-bn.html"
+            },
+            {
+                id: 45, name: "Channel", cat: "encuadernacion", img: "assets/products/encuadernacion_channel.jpg", price: "A consultar",
+                desc: "Encuadernación tipo channel con lomo transparente. Elegante y profesional.",
+                options: [{ name: "Grosor", values: ["3mm", "6mm", "9mm", "12mm"] }],
+                infoPage: "productos/encuadernacion/channel.html"
+            },
+
+            // =========================================
+            // CATEGORÍA: PUBLICACIONES (3 productos)
+            // =========================================
+            {
+                id: 50, name: "Cuadernillos Caballete", cat: "publicaciones", img: "assets/products/publicaciones_cuadernillos.jpg", price: "A consultar",
+                desc: "Cuadernillos grapados con encuadernación a caballete. Para revistas y catálogos.",
+                options: [{ name: "Páginas", values: ["8", "12", "16", "20", "24"] }, { name: "Papel", values: ["80g", "100g", "135g couché"] }],
+                infoPage: "productos/publicaciones/cuadernillos.html"
+            },
+            {
+                id: 51, name: "Libros Rústica Formatos", cat: "publicaciones", img: "assets/products/publicaciones_libros_rustica.jpg", price: "A consultar",
+                desc: "Libros con encuadernación en rústica. Varios formatos disponibles.",
+                options: [{ name: "Formato", values: ["A5", "A4", "15x21cm"] }, { name: "Páginas", values: ["50-100", "100-200", "200+"] }],
+                infoPage: "productos/publicaciones/libros-rustica.html"
+            },
+            {
+                id: 52, name: "Libro Básico Rústica", cat: "publicaciones", img: "assets/products/publicaciones_libro_basico.jpg", price: "A consultar",
+                desc: "Libro estándar con encuadernación en rústica. Ideal para publicaciones económicas.",
+                options: [{ name: "Páginas", values: ["50", "100", "150", "200"] }, { name: "Papel interior", values: ["80g offset", "90g ahuesado"] }],
+                infoPage: "productos/publicaciones/libro-basico.html"
+            },
+
+            // ========================================================
+            // CATEGORÍA: SOPORTES PUBLICITARIOS (4 productos)
+            // ========================================================
+            {
+                id: 60, name: "Roll Up", cat: "soportes", img: "assets/products/soportes_rollup.jpg", price: "A consultar",
+                desc: "Expositor autoenrollable de 85x200cm. Incluye estructura y bolsa de transporte.",
+                options: [{ name: "Material", values: ["Lona Frontlit", "Polipropileno Opaco"] }],
+                infoPage: "productos/soportes/rollup.html"
+            },
+            {
+                id: 61, name: "Display Sobremesa", cat: "soportes", img: "assets/products/soportes_display.jpg", price: "A consultar",
+                desc: "Display publicitario para mostrador. Compacto y efectivo.",
+                options: [{ name: "Tamaño", values: ["A4", "A5"] }, { name: "Material", values: ["PVC", "Cartón"] }],
+                infoPage: "productos/soportes/display.html"
+            },
+            {
+                id: 62, name: "X-Banner", cat: "soportes", img: "assets/products/soportes_xbanner.jpg", price: "A consultar",
+                desc: "Estructura en X portátil para banners. Fácil montaje y transporte.",
+                options: [{ name: "Tamaño", values: ["60x160cm", "80x180cm"] }],
+                infoPage: "productos/soportes/xbanner.html"
+            },
+            {
+                id: 63, name: "Golf Banner", cat: "soportes", img: "assets/products/soportes_golf_banner.jpg", price: "A consultar",
+                desc: "Bandera publicitaria tipo vela. Ideal para exteriores y eventos.",
+                options: [{ name: "Altura", values: ["2.5m", "3m", "4m"] }, { name: "Base", values: ["Cruzeta", "Agua"] }],
+                infoPage: "productos/soportes/golf-banner.html"
+            },
+
+            // =========================================
+            // CATEGORÍA: DECORACIÓN (5 productos)
+            // =========================================
+            {
+                id: 70, name: "Fotocuadros", cat: "decoracion", img: "assets/products/decoracion_fotocuadros.jpg", price: "A consultar",
+                desc: "Impresión sobre lienzo montado en bastidor. Decoración de calidad.",
+                options: [{ name: "Tamaño", values: ["30x40cm", "40x60cm", "60x80cm"] }, { name: "Grosor", values: ["2cm", "4cm"] }],
+                infoPage: "productos/decoracion/fotocuadros.html"
+            },
+            {
+                id: 71, name: "Wallpaper", cat: "decoracion", img: "assets/products/decoracion_wallpaper.jpg", price: "A consultar",
+                desc: "Papel pintado personalizado para paredes. Instalación fácil.",
+                options: [{ name: "Acabado", values: ["Mate", "Satinado"] }, { name: "Material", values: ["Papel", "Vinilo"] }],
+                infoPage: "productos/decoracion/wallpaper.html"
+            },
+            {
+                id: 72, name: "Calendarios Pared", cat: "decoracion", img: "assets/products/decoracion_calendarios_pared.jpg", price: "A consultar",
+                desc: "Calendarios personalizados para pared. Varios formatos disponibles.",
+                options: [{ name: "Tamaño", values: ["A3", "A2"] }, { name: "Hojas", values: ["12", "13"] }],
+                infoPage: "productos/decoracion/calendarios-pared.html"
+            },
+            {
+                id: 73, name: "Calendarios Sobremesa", cat: "decoracion", img: "assets/products/decoracion_calendarios_sobremesa.jpg", price: "A consultar",
+                desc: "Calendarios de sobremesa corporativos. Base resistente incluida.",
+                options: [{ name: "Formato", values: ["Horizontal", "Vertical"] }, { name: "Hojas", values: ["12", "13"] }],
+                infoPage: "productos/decoracion/calendarios-sobremesa.html"
+            },
+            {
+                id: 74, name: "Imanes Decorativos", cat: "decoracion", img: "assets/products/decoracion_imanes.jpg", price: "A consultar",
+                desc: "Imanes personalizados para nevera. Ideal para promociones y recuerdos.",
+                options: [{ name: "Forma", values: ["Rectangular", "Cuadrado", "Troquelado"] }],
+                infoPage: "productos/decoracion/imanes-decorativos.html"
+            },
+
+            // =====================================
+            // CATEGORÍA: VINILOS (2 productos)
+            // =====================================
+            {
+                id: 101, name: "Vinilos Impresos", cat: "vinilos", img: "assets/products/vinilos.jpg", price: "50€/m²",
+                desc: "Vinilo con impresión digital a todo color. Ideal para vehículos y escaparates.",
+                options: [{ name: "Tipo", values: ["Monomérico", "Polimérico", "Cast"] }, { name: "Laminado", values: ["Sin laminar", "Mate", "Brillo"] }],
+                infoPage: "productos/vinilos/vinilos-impresos.html"
+            },
+            {
+                id: 102, name: "Vinilos de Corte", cat: "vinilos", img: "assets/products/vinilos_corte.png", price: "30€/m²",
+                desc: "Vinilo adhesivo de corte para rotulación. Durabilidad exterior hasta 7 años.",
+                options: [{ name: "Color", values: ["Negro", "Blanco", "Rojo", "Azul", "Verde", "Otros"] }, { name: "Acabado", values: ["Mate", "Brillo", "Metalizado"] }],
+                infoPage: "productos/vinilos/vinilos-corte.html"
+            },
+
+            // ===================================
+            // CATEGORÍA: LONAS (4 productos)
+            // ===================================
+            {
+                id: 110, name: "Frontlit", cat: "lonas", img: "assets/products/lonas_frontlit.png", price: "50€/m²",
+                desc: "Lona publicitaria estándar para exterior. Alta resistencia a la intemperie.",
+                options: [{ name: "Acabado", values: ["Con ojales", "Sin ojales", "Con bolsillo"] }],
+                infoPage: "productos/lonas/frontlit.html"
+            },
+            {
+                id: 111, name: "Doble Cara", cat: "lonas", img: "assets/products/lonas_doble_cara.png", price: "A consultar",
+                desc: "Lona impresa por ambas caras. Visibilidad completa.",
+                options: [{ name: "Acabado", values: ["Con ojales", "Con bastidor"] }],
+                infoPage: "productos/lonas/doble-cara.html"
+            },
+            {
+                id: 112, name: "Retroiluminables", cat: "lonas", img: "assets/products/lonas_retroiluminables.png", price: "A consultar",
+                desc: "Lona translúcida para retroiluminación. Ideal para cajas de luz.",
+                options: [{ name: "Gramaje", values: ["280g", "340g"] }],
+                infoPage: "productos/lonas/retroiluminables.html"
+            },
+            {
+                id: 113, name: "Microperforada", cat: "lonas", img: "assets/products/lonas_microperforada.png", price: "A consultar",
+                desc: "Lona microperforada para cristales. Visión one-way.",
+                options: [{ name: "Perforación", values: ["30%", "50%"] }],
+                infoPage: "productos/lonas/microperforada.html"
+            },
+
+            // ========================================
+            // CATEGORÍA: FLEXIBLES (3 productos)
+            // ========================================
+            {
+                id: 120, name: "Papel Flexible", cat: "flexibles", img: "assets/products/flexibles_papel.png", price: "35€/m²",
+                desc: "Impresión sobre papel póster. Acabado mate o fotográfico.",
+                options: [{ name: "Tipo", values: ["Póster 150g Mate", "Fotográfico 240g"] }],
+                infoPage: "productos/flexibles/papel-flexible.html"
+            },
+            {
+                id: 121, name: "Plástico Flexible", cat: "flexibles", img: "assets/products/flexibles_plastico.png", price: "A consultar",
+                desc: "Impresión sobre material plástico flexible. Resistente al agua.",
+                options: [{ name: "Material", values: ["Polipropileno", "Lona suave"] }],
+                infoPage: "productos/flexibles/plastico-flexible.html"
+            },
+            {
+                id: 122, name: "Imán Flexible", cat: "flexibles", img: "assets/products/flexibles_iman.png", price: "A consultar",
+                desc: "Impresión sobre lámina magnética. Para vehículos y superficies metálicas.",
+                options: [{ name: "Grosor", values: ["0.4mm", "0.7mm"] }],
+                infoPage: "productos/flexibles/iman-flexible.html"
+            },
+
+            // =====================================
+            // CATEGORÍA: RÍGIDOS (8 productos)
+            // =====================================
+            {
+                id: 130, name: "Metacrilato", cat: "rigidos", img: "assets/products/rigidos_metacrilato.jpg", price: "38€/m²",
+                desc: "Impresión sobre metacrilato transparente. Acabado premium y elegante.",
+                options: [{ name: "Grosor", values: ["3mm", "5mm"] }, { name: "Impresión", values: ["Directa", "Trasera"] }],
+                infoPage: "productos/rigidos/metacrilato.html"
+            },
+            {
+                id: 131, name: "Cartón", cat: "rigidos", img: "assets/products/rigidos_carton.jpg", price: "A consultar",
+                desc: "Impresión sobre cartón pluma. Ligero y económico.",
+                options: [{ name: "Grosor", values: ["3mm", "5mm"] }],
+                infoPage: "productos/rigidos/carton.html"
+            },
+            {
+                id: 132, name: "PVC", cat: "rigidos", img: "assets/products/rigidos_pvc.jpg", price: "A consultar",
+                desc: "Impresión sobre PVC espumado. Resistente para interior y exterior.",
+                options: [{ name: "Grosor", values: ["3mm", "5mm", "10mm"] }],
+                infoPage: "productos/rigidos/pvc.html"
+            },
+            {
+                id: 133, name: "Forex", cat: "rigidos", img: "assets/products/rigidos_forex.jpg", price: "A consultar",
+                desc: "Soporte rígido de PVC expandido. Ideal para señalética.",
+                options: [{ name: "Grosor", values: ["3mm", "5mm", "10mm"] }],
+                infoPage: "productos/rigidos/forex.html"
+            },
+            {
+                id: 134, name: "Foam", cat: "rigidos", img: "assets/products/rigidos_foam.jpg", price: "A consultar",
+                desc: "Cartón pluma ligero. Perfecto para exposiciones y presentaciones.",
+                options: [{ name: "Grosor", values: ["3mm", "5mm", "10mm"] }],
+                infoPage: "productos/rigidos/foam.html"
+            },
+            {
+                id: 135, name: "Dibond", cat: "rigidos", img: "assets/products/rigidos_dibond.jpg", price: "A consultar",
+                desc: "Panel de aluminio composite. Máxima resistencia y durabilidad.",
+                options: [{ name: "Grosor", values: ["3mm"] }, { name: "Acabado", values: ["Blanco", "Plata cepillado"] }],
+                infoPage: "productos/rigidos/dibond.html"
+            },
+            {
+                id: 136, name: "Polipropileno Celular", cat: "rigidos", img: "assets/products/rigidos_polipropileno.jpg", price: "A consultar",
+                desc: "Material ligero y resistente. Reutilizable y ecológico.",
+                options: [{ name: "Grosor", values: ["3mm", "5mm"] }, { name: "Color", values: ["Blanco", "Transparente"] }],
+                infoPage: "productos/rigidos/polipropileno.html"
+            },
+            {
+                id: 137, name: "Vidrio Acrílico", cat: "rigidos", img: "assets/products/carteles.jpg", price: "A consultar",
+                desc: "Alternativa al vidrio, más ligera y resistente. Transparencia óptima.",
+                options: [{ name: "Grosor", values: ["2mm", "3mm"] }],
+                infoPage: "productos/rigidos/vidrio-acrilico.html"
+            }
+        ];
+
+        // NAVIGATION & UI
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(sectionId + '-section');
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('fade-in');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function scrollToContact() {
+            showSection('home');
+            setTimeout(() => document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' }), 100);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                menuBtn.setAttribute('aria-expanded', 'true');
+                menuBtn.setAttribute('aria-label', 'Cerrar menú');
+                menuBtn.querySelector('i').className = 'fas fa-times';
+            } else {
+                menu.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                menuBtn.setAttribute('aria-expanded', 'false');
+                menuBtn.setAttribute('aria-label', 'Abrir menú');
+                menuBtn.querySelector('i').className = 'fas fa-bars';
+            }
+        }
+
+        // Close menu on escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const menu = document.getElementById('mobile-menu');
+                if (!menu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+                // Also close modals
+                closeModal();
+                closeCart();
+            }
+        });
+
+        // CART FUNCTIONS
+        function openCart() {
+            document.getElementById('cart-drawer').classList.add('open');
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            CartManager.renderCartItems();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer').classList.remove('open');
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function clearCart() {
+            if (confirm('¿Seguro que quieres vaciar el carrito?')) {
+                CartManager.clearCart();
+            }
+        }
+
+        function sendCartWhatsApp() {
+            const message = CartManager.generateMessage();
+            if (!message) {
+                alert('El carrito está vacío');
+                return;
+            }
+            if (CONTACT_CONFIG.whatsappEnabled && CONTACT_CONFIG.whatsapp) {
+                window.open(`https://wa.me/${CONTACT_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
+            } else {
+                alert('WhatsApp no disponible. Por favor usa Email o llámanos.');
+            }
+        }
+
+        function sendCartEmail() {
+            const message = CartManager.generateMessage();
+            if (!message) {
+                alert('El carrito está vacío');
+                return;
+            }
+            window.location.href = `mailto:${CONTACT_CONFIG.email}?subject=Solicitud de presupuesto&body=${encodeURIComponent(message)}`;
+        }
+
+
+        // MAPEO DE IDs DE PRODUCTOS (de nuestra web a temperdigital.com)
+        const PRODUCT_ID_MAP = {
+            1: 258,   // Impresión Digital - Documentos
+            4: 876,   // Flyers Promocionales  
+            6: 379,   // Tarjetas de Visita
+            7: 200,   // Carteles Gran Formato (A0)
+            8: null,  // Planos - no mapeado aún
+            9: null,  // Roll-up - no mapeado
+            100: null, // Camisetas - no en web antigua
+            101: 15,  // Vinilo de Corte (Vinilo al Ácido)
+            102: 5,   // Vinilo de Impresión (Microperforado)
+            10: 258,  // Impresión BN A4
+            11: 258,  // Impresión Color A4
+            12: null, // Encuadernación
+            13: null, // Tarjetones
+            14: null, // Cartas de Restaurante
+            15: 20   // Imanes Publicitarios
+        };
+
+        function openMoreInfo() {
+            if (!currentProduct) return;
+
+            if (currentProduct.infoPage) {
+                window.open(currentProduct.infoPage, '_blank');
+            } else {
+                alert('Para más información sobre este producto, por favor contáctanos por teléfono o email.');
+            }
+        }
+        // PRODUCT MODAL
+        let currentProduct = null;
+
+        function openModal(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+
+            currentProduct = p;
+            document.getElementById('modal-img').src = p.img;
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-cat').textContent = getCategoryName(p.cat);
+            document.getElementById('modal-price-badge').textContent = p.price || 'A consultar';
+
+            const container = document.getElementById('modal-options-container');
+            container.innerHTML = p.options.map(opt => `
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">${opt.name}</label>
+                    <select class="option-select w-full p-2 bg-white border border-gray-200 rounded text-sm focus:border-temper-green focus:ring-1 focus:ring-temper-green">
+                        ${opt.values.map(v => `<option value="${v}">${v}</option>`).join('')}
+                    </select>
+                </div>
+            `).join('');
+
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            currentProduct = null;
+        }
+
+        // IMAGE MODAL FUNCTIONS
+        function openImageModal(src, caption) {
+            const modal = document.getElementById('image-modal');
+            const img = document.getElementById('image-modal-content');
+            const cap = document.getElementById('image-modal-caption');
+
+            img.src = src;
+            cap.textContent = caption || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('fade-in');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('fade-in');
+            document.body.style.overflow = 'auto';
+        }
+
+        function addToCart() {
+            if (!currentProduct) return;
+
+            const options = {};
+            document.querySelectorAll('.option-select').forEach(select => {
+                const label = select.previousElementSibling.textContent.trim().replace(':', '');
+                options[label] = select.value;
+            });
+
+            CartManager.addItem(currentProduct, options);
+            closeModal();
+
+            // Show brief confirmation
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Añadido';
+            btn.classList.add('bg-green-500');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-green-500');
+            }, 1500);
+        }
+
+        // PRODUCTS RENDERING
+        function getCategoryName(cat) {
+            const names = {
+                'digital': 'Digital',
+                'carteles_planos': 'Carteles y Planos',
+                'papeleria': 'Papelería',
+                'encuadernacion': 'Pequeña Encuadernación',
+                'publicaciones': 'Publicaciones',
+                'soportes': 'Soportes Publicitarios',
+                'decoracion': 'Decoración',
+                'vinilos': 'Vinilos',
+                'lonas': 'Lonas',
+                'flexibles': 'Flexibles',
+                'rigidos': 'Rígidos'
+            };
+            return names[cat] || cat;
+        }
+
+        function createProductCard(p) {
+            return `
+                <article class="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer h-full" onclick="openModal(${p.id})">
+                    <div class="relative h-40 overflow-hidden bg-gray-100">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        ${p.price ? `<div class="absolute top-2 right-2 bg-temper-green text-white text-xs font-bold px-2 py-1 rounded shadow-lg">${p.price}</div>` : ''}
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase mb-1">${getCategoryName(p.cat)}</span>
+                        <h3 class="text-sm font-bold text-temper-dark mb-1 leading-tight group-hover:text-temper-green line-clamp-2">${p.name}</h3>
+                        <div class="mt-auto pt-3">
+                            <span class="text-temper-green text-xs font-bold uppercase tracking-tighter flex items-center gap-1">Ver detalles <i class="fas fa-plus text-[8px]"></i></span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+
+            if (productsToRender.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+            } else {
+                grid.innerHTML = productsToRender.map(p => createProductCard(p)).join('');
+                noResults.classList.add('hidden');
+            }
+        }
+
+        function renderFeaturedProducts() {
+            const homeGrid = document.getElementById('home-products-grid');
+            const featuredProducts = products.filter(p => FEATURED_PRODUCT_IDS.includes(p.id));
+            homeGrid.innerHTML = featuredProducts.slice(0, 8).map(p => createProductCard(p)).join('');
+        }
+
+        // FILTERS
+        function resetFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-temper-dark', 'text-white');
+                if (btn.dataset.filter === 'all') {
+                    btn.classList.add('active', 'bg-temper-dark', 'text-white');
+                }
+            });
+            document.getElementById('search-input').value = '';
+            renderProducts(products);
+        }
+
+        // Filter by category
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const cat = e.target.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-temper-dark', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                e.target.classList.add('active', 'bg-temper-dark', 'text-white');
+                e.target.classList.remove('bg-gray-100', 'text-gray-600');
+
+                const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+                renderProducts(filtered);
+            });
+        });
+
+        // Search
+        let searchTimeout;
+        document.getElementById('search-input')?.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const query = e.target.value.toLowerCase();
+                if (!query) {
+                    const activeFilter = document.querySelector('.filter-btn.active');
+                    const cat = activeFilter?.dataset.filter || 'all';
+                    const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+                    renderProducts(filtered);
+                } else {
+                    const results = products.filter(p =>
+                        p.name.toLowerCase().includes(query) ||
+                        p.desc.toLowerCase().includes(query)
+                    );
+                    renderProducts(results);
+                }
+            }, 300);
+        });
+        // SWIPER INITIALIZATION
+        function initSwipers() {
+            // Home Services Slider
+            new Swiper('.home-services-slider', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                        spaceBetween: 20
+                    },
+                    1024: {
+                        slidesPerView: 2,
+                        spaceBetween: 30
+                    }
+                }
+            });
+
+            // Works Carousel
+            new Swiper('.works-carousel', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                        spaceBetween: 20
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 30
+                    }
+                }
+            });
+
+            // Reviews Slider
+            new Swiper('.reviews-slider', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                        spaceBetween: 20
+                    },
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 30
+                    }
+                }
+            });
+        }
+
+        // INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set current year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Initialize Swipers
+            initSwipers();
+
+            // Render products
+            renderProducts();
+            renderFeaturedProducts();
+
+            // Initialize cart UI
+            CartManager.updateUI();
+
+            // Show/hide WhatsApp button based on config
+            if (CONTACT_CONFIG.whatsappEnabled && CONTACT_CONFIG.whatsapp) {
+                document.getElementById('cart-whatsapp-btn').style.display = 'flex';
+            }
+
+            console.log('TemperDigital website loaded successfully');
+        });
+    </script>
+</body>
+
+</html>

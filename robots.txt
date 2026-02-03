@@ -1,0 +1,11 @@
+# robots.txt para TemperDigital
+# https://temperdigital.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://temperdigital.com/sitemap.xml
+
+# Bloquear carpeta de tests si existe
+Disallow: /tests/
