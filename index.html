@@ -8,6 +8,35 @@
     <meta name="description"
         content="Imprenta online en Madrid especializada en impresión digital de alta calidad, gran formato, cartelería, vinilos, encuadernación y papelería corporativa. Presupuesto online y entrega rápida en toda España.">
 
+    <!-- SEO Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://temperdigital.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://temperdigital.com/">
+    <meta property="og:title" content="TemperDigital Madrid | Imprenta Online Profesional">
+    <meta property="og:description"
+        content="Imprenta online en Madrid especializada en impresión digital de alta calidad, gran formato, cartelería, vinilos, encuadernación y papelería corporativa.">
+    <meta property="og:image" content="https://temperdigital.com/assets/logo.png">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TemperDigital Madrid | Imprenta Online Profesional">
+    <meta name="twitter:description"
+        content="Imprenta online en Madrid especializada en impresión digital, gran formato y papelería corporativa.">
+    <meta name="twitter:image" content="https://temperdigital.com/assets/logo.png">
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -17,6 +46,7 @@
     <!-- Fuentes e Iconos -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -173,15 +203,6 @@
             transform: translateX(0);
         }
 
-        /* Cart drawer */
-        #cart-drawer {
-            transition: transform 0.3s ease-in-out;
-        }
-
-        #cart-drawer.open {
-            transform: translateX(0);
-        }
-
         /* Image modal in works section */
         #image-modal {
             backdrop-filter: blur(8px);
@@ -305,7 +326,7 @@
                                 <div
                                     class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                     <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
-                                        class="w-full h-64 object-cover cursor-pointer"
+                                        class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                         onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
                                     <div class="p-6">
                                         <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior
@@ -321,7 +342,7 @@
                                 <div
                                     class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                     <img src="assets/nuestros_trabajos/7.jpeg" alt="Tarjetas de Visita Premium"
-                                        class="w-full h-64 object-cover cursor-pointer"
+                                        class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                         onclick="openImageModal('assets/nuestros_trabajos/7.jpeg', 'Tarjetas de Visita Premium')">
                                     <div class="p-6">
                                         <h4 class="font-bold text-temper-dark text-lg mb-2">Tarjetas de Visita</h4>
@@ -336,7 +357,7 @@
                                 <div
                                     class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                     <img src="assets/nuestros_trabajos/3.png" alt="Rotulación de Escaparates"
-                                        class="w-full h-64 object-cover cursor-pointer"
+                                        class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                         onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
                                     <div class="p-6">
                                         <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
@@ -355,7 +376,7 @@
                                 <div
                                     class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                     <img src="assets/nuestros_trabajos/4.png" alt="Rótulo de Fachada"
-                                        class="w-full h-64 object-cover cursor-pointer"
+                                        class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                         onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
                                     <div class="p-6">
                                         <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada</h4>
@@ -373,7 +394,7 @@
                                 <div
                                     class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                     <img src="assets/nuestros_trabajos/6.png" alt="Vinilado de vehículos"
-                                        class="w-full h-64 object-cover cursor-pointer"
+                                        class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                         onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
                                     <div class="p-6">
                                         <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
@@ -388,7 +409,7 @@
                                 <div
                                     class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                     <img src="assets/products/publicaciones_libro_basico.jpg" alt="Libros y Revistas"
-                                        class="w-full h-64 object-cover cursor-pointer"
+                                        class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                         onclick="openImageModal('assets/products/publicaciones_libro_basico.jpg', 'Publicaciones y Libros')">
                                     <div class="p-6">
                                         <h4 class="font-bold text-temper-dark text-lg mb-2">Libros y Revistas</h4>
@@ -398,8 +419,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next" role="button" aria-label="Siguiente trabajo"></div>
+                        <div class="swiper-button-prev" role="button" aria-label="Trabajo anterior"></div>
                         <div class="swiper-pagination"></div>
                     </div>
                 </div>
@@ -935,7 +956,7 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/1.png" alt="Impresión de catálogos corporativos"
-                                    class="w-full h-64 object-cover cursor-pointer"
+                                    class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                     onclick="openImageModal('assets/nuestros_trabajos/1.png', 'Lona Publicitaria Exterior')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Lona Publicitaria Exterior
@@ -950,7 +971,7 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/2.png" alt="Cartelería gran formato para eventos"
-                                    class="w-full h-64 object-cover cursor-pointer"
+                                    class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                     onclick="openImageModal('assets/nuestros_trabajos/2.png', 'Cartelería Retroiluminada')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Cartelería Retroiluminada</h4>
@@ -964,7 +985,7 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/3.png" alt="Papelería corporativa premium"
-                                    class="w-full h-64 object-cover cursor-pointer"
+                                    class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                     onclick="openImageModal('assets/nuestros_trabajos/3.png', 'Rotulación de Escaparates')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Rotulación de Escaparates
@@ -979,7 +1000,7 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/4.png" alt="Flyers promocionales masivos"
-                                    class="w-full h-64 object-cover cursor-pointer"
+                                    class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                     onclick="openImageModal('assets/nuestros_trabajos/4.png', 'Rótulo de Fachada para Negocio')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Rótulo de Fachada para
@@ -994,7 +1015,7 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/5.png" alt="Vinilado de vehículos comerciales"
-                                    class="w-full h-64 object-cover cursor-pointer"
+                                    class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                     onclick="openImageModal('assets/nuestros_trabajos/5.png', 'Banner Institucional Gran Formato')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Banner Institucional Gran
@@ -1010,7 +1031,7 @@
                             <div
                                 class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow duration-300">
                                 <img src="assets/nuestros_trabajos/6.png" alt="Roll-up para eventos feriales"
-                                    class="w-full h-64 object-cover cursor-pointer"
+                                    class="w-full h-64 object-cover cursor-pointer" loading="lazy"
                                     onclick="openImageModal('assets/nuestros_trabajos/6.png', 'Vinilado de Vehículos')">
                                 <div class="p-6">
                                     <h4 class="font-bold text-temper-dark text-lg mb-2">Vinilado de Vehículos</h4>
@@ -1020,8 +1041,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="swiper-button-next"></div>
-                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next" role="button" aria-label="Siguiente trabajo"></div>
+                    <div class="swiper-button-prev" role="button" aria-label="Trabajo anterior"></div>
                     <div class="swiper-pagination"></div>
                 </div>
             </div>
@@ -1178,7 +1199,7 @@
                             </div>
                         </a>
 
-                        <a href="https://wa.me/34642388539"
+                        <a href="https://wa.me/34642388739"
                             class="flex items-center gap-3 bg-[#25D366] p-3 rounded-xl shadow-sm border border-[#25D366] hover:bg-[#20bd5a] transition-colors group">
                             <div
                                 class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors flex-shrink-0">
@@ -2428,7 +2449,7 @@
 
             message += `Me gustaría recibir más información y presupuesto.`;
 
-            const whatsappNumber = '34642388539';
+            const whatsappNumber = '34642388739';
             const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
         }
@@ -2472,7 +2493,7 @@
                 return;
             }
 
-            const whatsappNumber = '34642388539';
+            const whatsappNumber = '34642388739';
             const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
         }
@@ -2642,7 +2663,7 @@
                 document.getElementById('cart-whatsapp-btn').style.display = 'flex';
             }
 
-            console.log('TemperDigital website loaded successfully');
+            // Loaded successfully
         });
     </script>
 </body>
